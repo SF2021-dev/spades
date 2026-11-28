@@ -154,7 +154,8 @@
 "11962348": "Nighters",
 "11962349": "Nighters",
 "11962350": "Old pw",
-"11962721": "Nighters"
+"11962721": "Nighters",
+"11962736": "chameleon3388"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1150,6 +1151,10 @@
 "11962733": "SINGLES",
 "11962735": "CUT",
 "11962736": "SUI PASS 2",
+"11962744": "CUT",
+"11962745": "SINGLES",
+"11962746": "CUT",
+"11962747": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -2954,6 +2959,10 @@
 ],
 "11962732": [
 "MaKinpa"
+],
+"11962736": [
+"chameleon3388",
+"Untouchable_One"
 ]
 },
 "subtitles": {

@@ -65,6 +65,24 @@ function isMaintenance(env) {
   if (v === "1" || v === "on" || v === "true") return true;
   return MAINTENANCE;
 }
+// Accounts that see an "Under Construction" page instead of the site (lowercase).
+const UNDER_CONSTRUCTION_USERS = ["egammer"];
+const UC_HTML = MAINT_HTML
+  .replace("Undergoing Maintenance</title>", "Under Construction</title>")
+  .replace("<h1>Undergoing Maintenance</h1>", "<h1>Under Construction</h1>")
+  .replace("Diamond Spaders is undergoing maintenance — back soon.", "This page is under construction — check back soon.")
+  .replace('<a class="signin" href="/register?login=1">Sign in</a>', "");
+function isUnderConstruction(user) {
+  return !!(user && UNDER_CONSTRUCTION_USERS.includes(String(user.username || "").toLowerCase()));
+}
+function ucResponse(path) {
+  const headers = { "Cache-Control": "no-store" };
+  if (path.startsWith("/api/")) {
+    return new Response(JSON.stringify({ error: "Under construction" }), {
+      status: 503, headers: { ...headers, "Content-Type": "application/json" } });
+  }
+  return new Response(UC_HTML, { status: 200, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
+}
 function isOwner(user) {
   return !!(user && String(user.username || "").toLowerCase() === OWNER_NAME);
 }
@@ -144,6 +162,7 @@ export async function onRequest(ctx) {
   if (ASK_PUBLIC && ASK_PUBLIC_PATHS.some((r) => r.test(path))) return next();
   let user = null;
   try { if (env.DB) user = await currentUser(request, env); } catch (e) { console.error("gate", e); }
+  if (isUnderConstruction(user)) return ucResponse(path);
   if (user) return passWithRenew(ctx, request, env, next);
   if (path.startsWith("/api/")) {
     return new Response(JSON.stringify({ error: "Registration required", login: "/register" }), {

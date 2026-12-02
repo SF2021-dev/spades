@@ -156,6 +156,13 @@ export async function onRequest(ctx) {
     return maintResponse(path);
   }
 
+  // Under-construction accounts are blocked everywhere, public pages included,
+  // except sign-in/out and the few assets the Under Construction page uses.
+  if ((request.headers.get("Cookie") || "").includes("ds_session") && !MAINT_OPEN.some((r) => r.test(path))) {
+    let ucUser = null;
+    try { if (env.DB) ucUser = await currentUser(request, env); } catch (e) { console.error("uc", e); }
+    if (isUnderConstruction(ucUser)) return ucResponse(path);
+  }
   if (OPEN.some((r) => r.test(path))) return next();
   // TEMPORARY (Nov 27, 2026, Dennis): /ask works without signing in. To restore the login gate, set ASK_PUBLIC = false.
   // ask.js still reads the session cookie itself, so a signed-in visitor's "my/me/I" is their account; it rate-limits per IP.

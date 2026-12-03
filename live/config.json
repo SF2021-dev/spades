@@ -170,6 +170,7 @@
 "HapEturkeyDay": "https://diamondspaders.online/HapEturkeyDay-ava.png",
 "I_hate_my_life": "https://diamondspaders.online/I_hate_my_life-ava.png",
 "SSILKK": "https://diamondspaders.online/SILKROLLZ-ava.png",
+"Santa_MaK": "https://diamondspaders.online/Santa_MaK-ava.png",
 "SiLkY_SpArKlE": "https://diamondspaders.online/aceinblack-ava.png",
 "itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png"
 },
@@ -254,7 +255,6 @@
 "margomoo": "https://diamondspaders.online/MargoMoo-ava.png",
 "me6052": "https://diamondspaders.online/Me6052-ava.png",
 "mel1c1ous_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
-"melicious_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
 "mrwilllson": "https://diamondspaders.online/MrWilllson-ava.png",
 "mszigs": "https://diamondspaders.online/MsZigs-ava.png",
 "muziklvr": "https://diamondspaders.online/muziklvr-ava.png",
@@ -276,6 +276,7 @@
 "reginaldanderson": "https://diamondspaders.online/ReginaldAnderson-ava.png",
 "rookie_bagger": "https://diamondspaders.online/rookie_bagger-ava.png",
 "sadiee": "https://diamondspaders.online/sadiee-ava.png",
+"santa_mak": "https://diamondspaders.online/Santa_MaK-ava.png",
 "sassyangel456": "https://diamondspaders.online/SassyAngel456-ava.png",
 "setyourself410": "https://diamondspaders.online/Setyourself410-ava.png",
 "silkrollz": "https://diamondspaders.online/SILK%20ROLLZ-ava.png",
@@ -575,7 +576,6 @@
 "labels_by_id": {
 "11835416": "STANDARD",
 "11921896": "LOSER WINS",
-"11929712": "SINGLES",
 "11943969": "PAB SUI PASS 2",
 "11950450": "REG PARTNERS",
 "11950607": "CUT",
@@ -585,7 +585,6 @@
 "11952467": "SINGLES",
 "11952848": "CUT",
 "11953636": "CUT",
-"11953693": "CUT",
 "11954066": "CUT",
 "11954479": "CUT",
 "11955078": "PAB SUI PASS 2",
@@ -593,9 +592,6 @@
 "11955097": "REG PARTNERS",
 "11955135": "SUI PASS 2",
 "11955136": "SINGLES",
-"11955137": "REG PARTNERS",
-"11955138": "LOSER WINS",
-"11955139": "CUT",
 "11955140": "SUI PASS 2",
 "11955141": "SINGLES",
 "11955142": "REG PARTNERS",
@@ -606,17 +602,11 @@
 "11955148": "REG PARTNERS",
 "11955149": "LOSER WINS",
 "11955150": "CUT",
-"11955209": "CUT",
-"11955687": "CUT",
 "11955930": "CUT",
 "11955931": "SUI PASS 2",
 "11955935": "SINGLES",
 "11955945": "CUT",
 "11955955": "CUT",
-"11955979": "PAB SUI PASS 2",
-"11956148": "CUT",
-"11956155": "SUI PASS 2",
-"11956156": "CUT",
 "11956160": "PAB SUI PASS 2",
 "11956161": "CUT",
 "11956169": "SUI PASS 2",
@@ -631,11 +621,6 @@
 "11956400": "SINGLES",
 "11956421": "CUT",
 "11956423": "CUT",
-"11956513": "CUT",
-"11956596": "REG PARTNERS",
-"11956614": "CUT",
-"11956615": "CUT",
-"11956668": "SUI PASS 2",
 "11956778": "SINGLES",
 "11956781": "CUT",
 "11956782": "CUT",
@@ -1149,6 +1134,15 @@
 "11963386": "CUT",
 "11963492": "CUT",
 "11963512": "CUT",
+"11963696": "SINGLES",
+"11963697": "CUT",
+"11963698": "SUI PASS 2",
+"11963699": "CUT",
+"11963702": "PAB SUI PASS 2",
+"11963712": "SINGLES",
+"11963727": "CUT",
+"11963735": "CUT",
+"11963736": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -2947,6 +2941,9 @@
 "Treco521",
 "TiZ_da_Season"
 ],
+"11962539": [
+"Untouchable_One"
+],
 "11962559": [
 "BigDaddyKool68"
 ],
@@ -3006,6 +3003,9 @@
 "11962722": [
 "AA94"
 ],
+"11962731": [
+"ReginaldAnderson"
+],
 "11962732": [
 "MaKinpa"
 ],
@@ -3020,7 +3020,13 @@
 "JAWS33"
 ],
 "11962747": [
-"Treco521"
+"EllisDee56"
+],
+"11962879": [
+"Ochwiay"
+],
+"11962895": [
+"Santa_MaK"
 ],
 "11963044": [
 "AA94"
@@ -3079,6 +3085,9 @@
 ],
 "11963512": [
 "Setyourself410"
+],
+"11963702": [
+"Ochwiay"
 ]
 },
 "subtitles": {

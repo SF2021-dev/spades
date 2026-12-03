@@ -66,7 +66,7 @@ function isMaintenance(env) {
   return MAINTENANCE;
 }
 // Accounts that see an "Under Construction" page instead of the site (lowercase).
-const UNDER_CONSTRUCTION_USERS = ["egammer"];
+const UNDER_CONSTRUCTION_USERS = [];
 const UC_HTML = MAINT_HTML
   .replace("Undergoing Maintenance</title>", "Under Construction</title>")
   .replace("<h1>Undergoing Maintenance</h1>", "<h1>Under Construction</h1>")

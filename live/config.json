@@ -169,7 +169,8 @@
 "11963757": "BILL N JAN",
 "11963758": "10bags",
 "11963759": "Okie Dokie",
-"11964110": "Too_fun"
+"11964110": "Too_fun",
+"11964122": "Okie Dokie"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1128,7 +1129,6 @@
 "11964110": "REG PARTNERS",
 "11964114": "CUT",
 "11964115": "CUT",
-"11964118": "PAB SUI PASS 2",
 "11964122": "SUI PASS 2",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
@@ -3165,6 +3165,10 @@
 "11964110": [
 "slovell_too",
 "DementedWench"
+],
+"11964122": [
+"MyBagsRGucci",
+"MEL1c1ous_1"
 ]
 },
 "subtitles": {

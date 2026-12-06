@@ -360,18 +360,10 @@
 }
 ],
 "fonts": {
-"10:15 AM|coastalkat": 20,
 "10:15 AM|makinpa": 22,
 "11:15 AM|ochwiay": 22,
-"11:15 PM|ochwiay": 22,
-"12:15 PM|laura2026": 22,
 "1:15 PM|bluangel1950": 20,
-"2:15 PM|tatsujin": 22,
-"3:15 PM|silky_bahhumbid": 18,
-"6:15 PM|out1ander": 22,
-"8:15 AM|tatsujin": 22,
-"8:15 PM|huskernut50265": 18,
-"9:15 AM|ochwiay": 22
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",
@@ -1153,6 +1145,7 @@
 "11964238": "SUI PASS 2",
 "11964279": "CUT",
 "11964282": "REG PARTNERS",
+"11964284": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",

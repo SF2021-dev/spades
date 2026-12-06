@@ -170,6 +170,7 @@
 "11963758": "10bags",
 "11963759": "Okie Dokie",
 "11963965": "Too_fun",
+"11963966": "Diamonds",
 "11963967": "LETS PLAY",
 "11964110": "Too_fun",
 "11964122": "Okie Dokie"
@@ -1137,7 +1138,6 @@
 "11964178": "SUI PASS 2",
 "11964179": "REG PARTNERS",
 "11964186": "SUI PASS 2",
-"11964187": "CUT",
 "11964197": "SINGLES",
 "11964198": "CUT",
 "11964199": "CUT",
@@ -1158,8 +1158,8 @@
 "11964217": "CUT",
 "11964218": "SINGLES",
 "11964219": "CUT",
-"11964220": "CUT",
 "11964221": "CUT",
+"11964225": "SINGLES",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3206,12 +3206,19 @@
 "slovell_too",
 "DementedWench"
 ],
+"11963966": [
+"DiamondsLGirl",
+"MsZigs"
+],
 "11963967": [
 "DetroitLionsRule",
 "EgammeR"
 ],
 "11963974": [
 "Ochwiay"
+],
+"11964042": [
+"BluAngel1950"
 ],
 "11964110": [
 "slovell_too",

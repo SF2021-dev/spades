@@ -177,7 +177,8 @@
 "11964122": "Okie Dokie",
 "11964282": "GreatDealer",
 "11964360": "Zippy doda Day",
-"11964439": "*We*R*On^Fire*"
+"11964439": "*We*R*On^Fire*",
+"11964581": "EnLAURA"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1172,6 +1173,10 @@
 "11964538": "PAB SUI PASS 2",
 "11964569": "CUT",
 "11964581": "REG PARTNERS",
+"11964586": "CUT",
+"11964589": "SUI PASS 2",
+"11964591": "CUT",
+"11964592": "REG PARTNERS",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3308,6 +3313,10 @@
 ],
 "11964538": [
 "BigDaddyKool68"
+],
+"11964581": [
+"EgammeR",
+"MyBagsRGucci"
 ]
 },
 "subtitles": {

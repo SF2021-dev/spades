@@ -179,7 +179,8 @@
 "11964360": "Zippy doda Day",
 "11964439": "*We*R*On^Fire*",
 "11964581": "EnLAURA",
-"11964589": "13 13 13 13 13"
+"11964589": "13 13 13 13 13",
+"11964592": "Mar and Par"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1004,6 +1005,7 @@
 "11962747": "CUT",
 "11962764": "REG PARTNERS",
 "11962765": "LOSER WINS",
+"11962766": "CUT",
 "11962879": "CUT",
 "11962888": "SINGLES",
 "11962895": "CUT",
@@ -3328,6 +3330,10 @@
 ],
 "11964591": [
 "Lil_Shopper"
+],
+"11964592": [
+"MargoMoo",
+"AA94"
 ]
 },
 "subtitles": {

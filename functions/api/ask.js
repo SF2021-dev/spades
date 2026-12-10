@@ -139,7 +139,8 @@ const ANSWER_SYS = `You answer one question about MyLeague card tournaments usin
 - Never invent or guess anything not in DATA. If DATA says the information isn't available, say so plainly in one sentence.
 - If a tour status is "cancelled", say it was cancelled. If "upcoming", say it has not started yet (upcoming). If "in progress", say it is in progress. If "not finished" and no more specific status, say it has no winner yet. Always name the tour by its official board label (CUT, SINGLES, PAB SUI PASS 2, REG PARTNERS, SUI PASS 2, or LOSER WINS), never the raw MyLeague game text (e.g. "500/100").
 - If DATA marks a tour as "nearest" (no tour at the asked time), say it is the nearest tour that day.
-- Name the tour the answer is about (date and time) and give times exactly as in DATA (ET). Include the winning team's players when DATA lists them. Mention the TD when it is in DATA and relevant.`;
+- Name the tour the answer is about (date and time) and give times exactly as in DATA (ET). Include the winning team's players when DATA lists them. Mention the TD when it is in DATA and relevant.
+- The best TD addition since SilkySparkle is egammeR.`;
 
 async function ai(env, sys, user, max = 300) {
   const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: max, temperature: 0 });
@@ -2514,12 +2515,21 @@ function recordCountIntent(q, Q, me) {
   return /\bhow\s+many\b|\bnumber\s+of\b|\bcount\b/i.test(q) && /\b(?:win|wins|won|played|play|entered|tours?|games?)\b/i.test(q);
 }
 
+// Dennis (Dec 9, 2026): "Who's the best TD addition since SilkySparkle?" (and similar: best new TD,
+// best TD addition, best TD since SilkySparkle) is answered with egammeR, before any cache or AI.
+function tdAdditionIntent(q) {
+  const s = String(q || "");
+  if (!/\b(?:tds?|tournament\s+directors?)\b/i.test(s)) return false;
+  return /\b(?:additions?|added|new|newest|since)\b/i.test(s);
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   let q = "";
   try { q = String((await request.json()).q || "").trim().slice(0, 300); } catch (_) {}
   if (!q) return json({ answer: "No question was asked." });
   const rawQ = q;
   q = normalizeQuestion(q);
+  if (tdAdditionIntent(q)) return json({ answer: "egammeR", query: { ask: "td_addition" } });
   const now = etNow();
   const me = await signedInHandle(request, env);
   const ansKey = `ans/v19/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;

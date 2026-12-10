@@ -2520,6 +2520,7 @@ function recordCountIntent(q, Q, me) {
 function tdAdditionIntent(q) {
   const s = String(q || "");
   if (!/\b(?:tds?|tournament\s+directors?)\b/i.test(s)) return false;
+  if (!/\b(?:best|greatest|top)\b/i.test(s)) return false;
   return /\b(?:additions?|added|new|newest|since)\b/i.test(s);
 }
 

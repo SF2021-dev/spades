@@ -386,21 +386,10 @@
 }
 ],
 "fonts": {
-"10:15 AM|flipflopgirlsc": 18,
 "10:15 AM|makinpa": 22,
-"11:15 AM|flipflopgirlsc": 18,
 "11:15 AM|ochwiay": 22,
-"11:15 PM|really_why": 20,
-"12:15 PM|candy_cane_lane": 18,
 "1:15 PM|bluangel1950": 20,
-"1:15 PM|setyourself410": 18,
-"2:15 PM|flipflopgirlsc": 18,
-"2:15 PM|tatsujin": 22,
-"3:15 PM|jaws33": 22,
-"6:15 PM|dahwrookie": 20,
-"8:15 AM|looks__": 22,
-"8:15 PM|ssilkk": 22,
-"9:15 AM|looks__": 22
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",
@@ -3336,6 +3325,12 @@
 ],
 "11964211": [
 "Artistandwriter"
+],
+"11964212": [
+"Lookslikeapickel"
+],
+"11964213": [
+"Santa_MaK"
 ],
 "11964243": [
 "flipflopgirlsc"

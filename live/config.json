@@ -205,7 +205,8 @@
 "SiLkY_SpArKlE": "https://diamondspaders.online/aceinblack-ava.png",
 "bADguY_duh": "https://diamondspaders.online/bADguY_duh-ava.png",
 "badguy": "https://diamondspaders.online/badguy-ava.png",
-"itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png"
+"itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png",
+"mikeysback": "https://diamondspaders.online/mikeysback-ava.png"
 },
 "avatars": {
 "0utland3r": "https://diamondspaders.online/0UTLAND3R-ava.png",
@@ -291,6 +292,7 @@
 "margomoo": "https://diamondspaders.online/MargoMoo-ava.png",
 "me6052": "https://diamondspaders.online/Me6052-ava.png",
 "mel1c1ous_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
+"mikeysback": "https://diamondspaders.online/mikeysback-ava.png",
 "mrwilllson": "https://diamondspaders.online/MrWilllson-ava.png",
 "mszigs": "https://diamondspaders.online/MsZigs-ava.png",
 "muziklvr": "https://diamondspaders.online/muziklvr-ava.png",
@@ -384,10 +386,21 @@
 }
 ],
 "fonts": {
+"10:15 AM|flipflopgirlsc": 18,
 "10:15 AM|makinpa": 22,
+"11:15 AM|flipflopgirlsc": 18,
 "11:15 AM|ochwiay": 22,
+"11:15 PM|really_why": 20,
+"12:15 PM|candy_cane_lane": 18,
 "1:15 PM|bluangel1950": 20,
-"2:15 PM|tatsujin": 22
+"1:15 PM|setyourself410": 18,
+"2:15 PM|flipflopgirlsc": 18,
+"2:15 PM|tatsujin": 22,
+"3:15 PM|jaws33": 22,
+"6:15 PM|dahwrookie": 20,
+"8:15 AM|looks__": 22,
+"8:15 PM|ssilkk": 22,
+"9:15 AM|looks__": 22
 },
 "hidden": [
 "11953885",

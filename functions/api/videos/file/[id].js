@@ -3,7 +3,7 @@ import { wrap, HttpError } from "../../../_shared/auth.js";
 import { init, posterName } from "../../../_shared/videos.js";
 
 export const onRequestGet = wrap(async ({ request, env, params }) => {
-  await posterName(env, request);
+  await posterName(env, request, true);   // viewing is open to visitors
   await init(env);
   const id = String(params.id || "");
   if (!/^[a-f0-9]{32}$/.test(id)) throw new HttpError(404, "Not found");

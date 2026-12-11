@@ -4,7 +4,7 @@ import { wrap, json, readJson, HttpError, randomToken } from "../_shared/auth.js
 import { init, posterName, cleanTitle, parseShareUrl, publicRow, uploadsEnabled, checkRate, MAX_BYTES } from "../_shared/videos.js";
 
 export const onRequestGet = wrap(async ({ request, env }) => {
-  const { name, owner } = await posterName(env, request);
+  const { name, owner } = await posterName(env, request, true);   // viewing is open to visitors; posting/deleting still needs sign-in
   await init(env);
   const { results } = await env.DB.prepare(
     "SELECT id, user_id, username, title, kind, src, mime, bytes, created_at FROM videos ORDER BY created_at DESC LIMIT 100"

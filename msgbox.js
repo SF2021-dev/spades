@@ -777,7 +777,7 @@
         body: JSON.stringify({name: name, message: stripTags(msg), _subject: "Diamond Spaders message from " + name,
                               _template: "table", _captcha: "false", _honey: ""})}).catch(function(){});
     }).catch(function(e){
-      if (AD && e && e.status === 401) { location.href = "/register?gate=1&next=" + encodeURIComponent(location.pathname + location.search); return; }
+      if (AD && e && e.status === 401) { location.reload(); return; }   // not signed in: reload so the chat page shows its own log-in box
       if (e && (e.status === 401 || e.status === 428)) {   // PIN changed/reset on the server: ask again, keep the draft
         savePin(""); setRemember(0); sending = false; ta.readOnly = false; sendAfterPin = true;
         needPin(); st.textContent = (e.message || "Please enter your PIN.") + " Your message was NOT posted yet.";

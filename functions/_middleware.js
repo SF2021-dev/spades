@@ -22,6 +22,12 @@ const OWNER_NAME = "ochwiay";
 // Sign-up POST (/api/auth/register) is intentionally not on this list.
 // TEMPORARY: /ask + /api/ask open to everyone (no sign-in). Flip to false to put them back behind login.
 const ASK_PUBLIC = true;
+// REGISTRATION REQUIREMENT (Dec 11, 2026, Dennis: "for now, end the registration requirement").
+// false = visitors can open every normal site page and public API without signing up or logging in.
+// true  = restores the old gate (unregistered visitors are sent to /register).
+// Accounts, sessions, /register and /api/auth/* are untouched either way. Admin (/admin, own password),
+// owner-only APIs, and the private/group chat identity checks keep their own protection regardless.
+const REQUIRE_REGISTRATION = false;
 const ASK_PUBLIC_PATHS = [/^\/ask\/?$/, /^\/ask\/index\.html$/, /^\/api\/ask\/?$/];
 const MAINT_OPEN = [
   /^\/register(\.html)?\/?$/,
@@ -173,6 +179,7 @@ export async function onRequest(ctx) {
   try { if (env.DB) user = await currentUser(request, env); } catch (e) { console.error("gate", e); }
   if (isUnderConstruction(user)) return ucResponse(path);
   if (user) return passWithRenew(ctx, request, env, next);
+  if (!REQUIRE_REGISTRATION) return next();
   if (path.startsWith("/api/")) {
     return new Response(JSON.stringify({ error: "Registration required", login: "/register" }), {
       status: 401, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });

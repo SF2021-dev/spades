@@ -18,9 +18,12 @@ export function isOwnerName(name) {
   return String(name || "").toLowerCase() === OWNER_NAME;
 }
 
-export async function posterName(env, request) {
+export async function posterName(env, request, optional = false) {
   const u = await currentUser(request, env);
-  if (!u || !u.username) throw new HttpError(401, "Please sign in.");
+  if (!u || !u.username) {
+    if (optional) return { user: null, name: "", owner: false };   // anonymous viewer (site registration not required)
+    throw new HttpError(401, "Please sign in.");
+  }
   const n = (await known(env, u.username)) || u.username;
   return { user: u, name: n, owner: isOwnerName(u.username) };
 }

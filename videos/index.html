@@ -157,8 +157,7 @@
     return fetch(url, Object.assign({ credentials: "same-origin", cache: "no-store" }, opts || {})).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 401) {
-          location.replace("/register?gate=1&next=" + encodeURIComponent(location.pathname + location.search));
-          throw new Error("Please sign in.");
+          throw new Error("Please sign in to share or delete videos.");
         }
         if (!r.ok) throw new Error(j.error || ("Error " + r.status));
         return j;

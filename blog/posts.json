@@ -1,0 +1,29 @@
+{
+  "author": "BadGuy",
+  "posts": [
+    {
+      "id": "open-for-business",
+      "title": "Open for Business",
+      "date": "2026-12-11",
+      "tags": [
+        "notes",
+        "welcome"
+      ],
+      "excerpt": "A new corner of Diamond Spaders for writing, stories, and thoughts.",
+      "body": [
+        "Welcome. This is a new corner of Diamond Spaders, set aside for the things I like to make: essays, stories, poems, and the occasional note about the community we've built around the table.",
+        "I've always had more to say than a chat window has room for. Some of it wants a little space to stretch out, a title, a few paragraphs, maybe a line break in just the right place. That's what this page is for.",
+        {
+          "h": "What to expect"
+        },
+        "Short pieces, mostly. Some will be stories, some will be reflections, and some will be little notes about Diamond Spaders and the people who make it fun. No schedule and no pressure. Posts will show up when they're ready.",
+        {
+          "quote": "Write it down while it's warm."
+        },
+        "If something here makes you smile, nod, or argue back, find me in the lobby. I'd love to hear it.",
+        "More soon.",
+        "— BadGuy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BadGuy · Writing &amp; Notes · Diamond Spaders</title>
+<meta name="description" content="Writing, stories, and thoughts from BadGuy (also known as Ochwiay) on Diamond Spaders.">
+<style>
+@font-face{font-family:'DS Coustard';src:url(/fonts/coustard-400-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DS Coustard';src:url(/fonts/coustard-900-latin.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--gold:#fbe646;--gold2:#c9a227;--ink:#f1e9d2;--mute:#a79c7e;--bg:#0a0a0a;--panel:#120c08;--line:#2a2218;--serif:Georgia,"Times New Roman",serif;--disp:'DS Coustard',Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.65}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:#fff}
+.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.top div{max-width:1040px;margin:0 auto;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font:700 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--gold2)}.top a:hover{color:var(--gold)}
+.mast{max-width:1040px;margin:0 auto;padding:44px 24px 30px;display:flex;gap:26px;align-items:center;border-bottom:2px solid var(--gold)}
+.mast img{width:96px;height:auto;aspect-ratio:214/185;object-fit:cover;border-radius:12px;border:2px solid var(--gold);flex:none;box-shadow:0 0 22px rgba(251,230,70,.18)}
+.kick{font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:0 0 10px}
+.mast h1{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.02;margin:0;color:var(--gold);letter-spacing:.01em}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast p.sub{margin:12px 0 0;font-style:italic;color:var(--mute);font-size:18px}
+.mast p.sub b{font-style:normal;color:var(--ink);font-weight:400}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:54px;align-items:start}
+.card{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--line)}
+.meta{font:700 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0 0 8px}
+.card h2{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px}
+.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--gold)}
+.card p.ex{margin:0 0 12px;color:#d6ccb0;font-size:18px}
+.more{font:700 13px Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tag{font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid #5a4a1c;border-radius:20px;padding:6px 10px;cursor:pointer;text-decoration:none}
+.tag:hover,.tag.on{background:var(--gold);color:#000;border-color:var(--gold)}
+article h1{font-family:var(--disp);font-weight:900;font-size:clamp(32px,4.4vw,46px);line-height:1.08;margin:0 0 18px;color:var(--gold)}
+.body{font-size:20px;line-height:1.75;max-width:40em}
+.body p{margin:0 0 1.15em}
+.body h3{font-family:var(--disp);font-weight:400;font-size:25px;margin:1.7em 0 .5em;color:var(--gold)}
+.body blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);font-style:italic;font-size:22px;color:#fff6cf}
+.body blockquote cite{display:block;margin-top:6px;font:700 12px Arial,Helvetica,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.body .poem{margin:1.6em 0;padding-left:22px;font-style:italic;white-space:pre-line;color:#fff6cf}
+.body hr{border:0;text-align:center;margin:2em 0;color:var(--gold2)}.body hr::before{content:"\2660  \2660  \2660";letter-spacing:.4em}
+.bar{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 26px;font:700 13px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--gold);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+aside section{margin:0 0 30px}
+aside h4{font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+aside p{margin:0;font-size:16px;color:#d6ccb0;line-height:1.55}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:0 0 9px;font-size:16px;line-height:1.35}
+aside li a{text-decoration:none;color:var(--ink)}aside li a:hover{color:var(--gold)}
+aside li small{display:block;font:12px Arial,Helvetica,sans-serif;color:var(--mute);letter-spacing:.05em}
+.empty{color:var(--mute);font-style:italic}
+footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;font:12px Arial,Helvetica,sans-serif;letter-spacing:.08em;color:var(--mute)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:10px}aside{order:2;border-top:1px solid var(--line);padding-top:26px}}
+@media(max-width:560px){.mast{flex-direction:column;align-items:flex-start;padding-top:30px}.body{font-size:18px}.card h2{font-size:26px}}
+</style>
+</head>
+<body>
+<nav class="top"><div><a href="/">&larr; Diamond Spaders</a><span style="color:#5a4a1c">&spades;</span></div></nav>
+<header class="mast">
+  <img src="/badguy-ava.png" alt="BadGuy's avatar" width="96">
+  <div>
+    <p class="kick">Writing &middot; Stories &middot; Notes</p>
+    <h1><a href="#" id="home">BadGuy</a></h1>
+    <p class="sub">Writing, stories, and thoughts from <b>BadGuy</b>, also known as <b>Ochwiay</b>.</p>
+  </div>
+</header>
+<div class="wrap">
+  <main id="main" aria-live="polite"></main>
+  <aside>
+    <section><h4>About</h4><p>Essays, stories, poems, and notes from the Diamond Spaders lobby and beyond. Written by BadGuy (you may remember him as Ochwiay).</p></section>
+    <section><h4>Topics</h4><div class="tags" id="tags"></div></section>
+    <section><h4>Archive</h4><ul id="archive"></ul></section>
+  </aside>
+</div>
+<footer>&spades; Diamond Spaders &middot; &copy; BadGuy</footer>
+<script id="fallback" type="application/json">{
+  "author": "BadGuy",
+  "posts": [
+    {
+      "id": "open-for-business",
+      "title": "Open for Business",
+      "date": "2026-12-11",
+      "tags": [
+        "notes",
+        "welcome"
+      ],
+      "excerpt": "A new corner of Diamond Spaders for writing, stories, and thoughts.",
+      "body": [
+        "Welcome. This is a new corner of Diamond Spaders, set aside for the things I like to make: essays, stories, poems, and the occasional note about the community we've built around the table.",
+        "I've always had more to say than a chat window has room for. Some of it wants a little space to stretch out, a title, a few paragraphs, maybe a line break in just the right place. That's what this page is for.",
+        {
+          "h": "What to expect"
+        },
+        "Short pieces, mostly. Some will be stories, some will be reflections, and some will be little notes about Diamond Spaders and the people who make it fun. No schedule and no pressure. Posts will show up when they're ready.",
+        {
+          "quote": "Write it down while it's warm."
+        },
+        "If something here makes you smile, nod, or argue back, find me in the lobby. I'd love to hear it.",
+        "More soon.",
+        "— BadGuy"
+      ]
+    }
+  ]
+}</script>
+<script>
+(function(){
+  var posts=[],tag=null,main=document.getElementById("main");
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  // tiny inline markup: **bold**, *italic*, [text](https://link)
+  function inl(s){
+    s=esc(s);
+    s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,'<a href="$2">$1</a>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+    return s;
+  }
+  function fmt(d){var p=String(d).split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])+", "+p[0]}
+  function block(b){
+    if(typeof b==="string")return "<p>"+inl(b)+"</p>";
+    if(b.h)return "<h3>"+inl(b.h)+"</h3>";
+    if(b.quote)return "<blockquote>"+inl(b.quote)+(b.cite?"<cite>"+esc(b.cite)+"</cite>":"")+"</blockquote>";
+    if(b.poem)return '<div class="poem">'+b.poem.map(esc).join("\n")+"</div>";
+    if(b.hr)return "<hr>";
+    return "";
+  }
+  function tagsHtml(p){return (p.tags||[]).map(function(t){return '<a class="tag" href="#tag/'+encodeURIComponent(t)+'">'+esc(t)+"</a>"}).join("")}
+  function sorted(){return posts.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
+  function side(){
+    var all={};posts.forEach(function(p){(p.tags||[]).forEach(function(t){all[t]=1})});
+    document.getElementById("tags").innerHTML=Object.keys(all).sort().map(function(t){return '<a class="tag'+(t===tag?" on":"")+'" href="#tag/'+encodeURIComponent(t)+'">'+esc(t)+"</a>"}).join("")||'<span class="empty">None yet</span>';
+    document.getElementById("archive").innerHTML=sorted().map(function(p){return '<li><a href="#'+encodeURIComponent(p.id)+'">'+esc(p.title)+"</a><small>"+fmt(p.date)+"</small></li>"}).join("");
+  }
+  function list(){
+    var l=sorted().filter(function(p){return !tag||(p.tags||[]).indexOf(tag)>-1});
+    var h=tag?'<div class="bar"><span>Topic: '+esc(tag)+'</span><a href="#">Show all posts</a></div>':"";
+    h+=l.map(function(p){return '<div class="card"><p class="meta">'+fmt(p.date)+'</p><h2><a href="#'+encodeURIComponent(p.id)+'">'+esc(p.title)+'</a></h2><p class="ex">'+inl(p.excerpt||"")+'</p><a class="more" href="#'+encodeURIComponent(p.id)+'">Read &rarr;</a><div class="tags">'+tagsHtml(p)+"</div></div>"}).join("")||'<p class="empty">Nothing here yet.</p>';
+    main.innerHTML=h;document.title="BadGuy \u00b7 Writing & Notes \u00b7 Diamond Spaders";
+  }
+  function one(p){
+    main.innerHTML='<div class="bar"><a href="#">&larr; All posts</a><button type="button" id="share">Copy link</button></div><article><p class="meta">'+fmt(p.date)+' &middot; BadGuy</p><h1>'+esc(p.title)+'</h1><div class="body">'+(p.body||[]).map(block).join("")+'</div><div class="tags" style="margin-top:34px">'+tagsHtml(p)+"</div></article>";
+    document.title=p.title+" \u00b7 BadGuy \u00b7 Diamond Spaders";
+    document.getElementById("share").onclick=function(){var b=this,u=location.href;
+      (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent="Copied!"},function(){window.prompt("Copy this link:",u)});};
+  }
+  function route(){
+    var h=decodeURIComponent(location.hash.replace(/^#/,""));
+    tag=null;
+    if(h.indexOf("tag/")===0){tag=h.slice(4);list();}
+    else if(h){var p=posts.filter(function(x){return x.id===h})[0];if(p)one(p);else{main.innerHTML='<p class="empty">That post could not be found. <a href="#">See all posts</a>.</p>';}}
+    else list();
+    side();window.scrollTo(0,0);
+  }
+  function go(d){posts=(d&&d.posts)||[];route();}
+  window.addEventListener("hashchange",route);
+  fetch("posts.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go).catch(function(){
+    try{go(JSON.parse(document.getElementById("fallback").textContent))}catch(e){main.innerHTML='<p class="empty">Could not load posts.</p>'}
+  });
+})();
+</script>
+</body>
+</html>

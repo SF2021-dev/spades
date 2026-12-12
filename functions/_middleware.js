@@ -39,6 +39,14 @@ const MAINT_OPEN = [
   ["GET", /^\/api\/auth\/me\/?$/],
   // Assets the maintenance page and login page load. (No favicon.ico: the site has none, so it falls through to the home page.)
   ["ANY", /^\/dsaltbanner\.png$/], ["ANY", /^\/gc\.js$/], ["ANY", /^\/fonts\//],
+  // START2 STAYS OPEN (Dec 12, 2026, Dennis: "do not prevent access to start2"). The /start2 page and everything it loads.
+  // /start-2 and /start-2/ are redirected to /start2/ by _redirects.
+  ["GET", /^\/start2(\/(index\.html)?)?\/?$/], ["GET", /^\/start-2\/?$/],
+  ["GET", /^\/start2-bg\.jpg$/], ["GET", /^\/wxloc\.js$/], ["GET", /^\/start-icon-rows\.js$/],
+  ["GET", /^\/icons\//],            // start2 icons, including any saved in its layout
+  ["GET", /^\/api\/img\/[A-Za-z0-9_-]+$/], // uploaded icons saved in the start2 layout
+  ["GET", /^\/api\/live\/?$/],     // tours + clock skew (HEAD is treated as GET)
+  ["GET", /^\/api\/startlayout\/?$/], // saved icon layout (read only; saving stays behind maintenance)
 ];
 function maintOpen(method, path) {
   const m = method === "HEAD" ? "GET" : method;

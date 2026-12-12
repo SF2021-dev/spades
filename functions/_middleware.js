@@ -11,12 +11,13 @@ const OPEN = [/^\/downloads\/Buzz(Christine|Judy|Dennis)-Windows\.zip$/, /^\/adm
   // Public blog (BadGuy) + its post data.
   /^\/blog\/?$/, /^\/blog\/(index\.html|posts\.json)$/];
 
-// MAINTENANCE MODE (temporary): when on, only the site owner (Ochwiay) sees the normal site.
-// Turn off with one small change: set MAINTENANCE to false below and push to main.
-// Or, without a code change, set the Pages env var MAINTENANCE=off (or 0) and redeploy.
-// MAINTENANCE=1 or "on" forces it on even if this constant is false.
-const MAINTENANCE = false;
-const OWNER_NAME = "ochwiay";
+// MAINTENANCE_MODE (Dec 12, 2026, Dennis: hide the whole site behind an Under Maintenance page for everyone but him).
+// true  = every page and API returns the Under Maintenance page (503), except for the site owner's signed-in account.
+// false = reopens the site to everyone (the old registration setting below still applies).
+const MAINTENANCE_MODE = true; // Set false to reopen the site to everyone
+const MAINTENANCE = MAINTENANCE_MODE;
+// Dennis's site accounts (lowercase). Any of these signed in sees the normal site during maintenance.
+const OWNER_NAMES = ["ochwiay", "badguy", "badguy_duh"];
 
 // Login page, login/session APIs, and assets the maintenance + login pages need.
 // Sign-up POST (/api/auth/register) is intentionally not on this list.
@@ -29,10 +30,12 @@ const ASK_PUBLIC = true;
 // owner-only APIs, and the private/group chat identity checks keep their own protection regardless.
 const REQUIRE_REGISTRATION = false;
 const ASK_PUBLIC_PATHS = [/^\/ask\/?$/, /^\/ask\/index\.html$/, /^\/api\/ask\/?$/];
+// Only what the owner needs to sign in on a fresh browser/device, plus the assets that login page loads.
+// Sign-up (/api/auth/register), email confirmation and /admin are NOT open during maintenance.
 const MAINT_OPEN = [
   /^\/register(\.html)?\/?$/,
-  /^\/api\/auth\/(login|logout|me|forgot|change|confirm|resend)\/?$/,
-  /^\/dsaltbanner\.png$/, /^\/gc\.js$/, /^\/favicon\.ico$/, /^\/fonts\//, /^\/CNAME$/, /^\/api\/count/,
+  /^\/api\/auth\/(login|logout|me|forgot)\/?$/,
+  /^\/dsaltbanner\.png$/, /^\/gc\.js$/, /^\/favicon\.ico$/, /^\/fonts\//, /^\/CNAME$/,
 ];
 
 const MAINT_HTML = `<!doctype html>
@@ -40,7 +43,7 @@ const MAINT_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diamond Spaders — Undergoing Maintenance</title>
+<title>Diamond Spaders — Under Maintenance</title>
 <meta name="robots" content="noindex">
 <style>
   html, body { margin:0; padding:0; background:#0a0a0a; color:#f3bf56; font-family:"Comic Sans MS","Comic Sans",cursive,sans-serif; }
@@ -59,27 +62,25 @@ const MAINT_HTML = `<!doctype html>
   <img class="banner" src="/dsaltbanner.png" alt="Diamond Spaders">
   <div class="box">
     <div class="spade">&#9824;</div>
-    <h1>Undergoing Maintenance</h1>
-    <p>Diamond Spaders is undergoing maintenance — back soon.</p>
-    <a class="signin" href="/register?login=1">Sign in</a>
+    <h1>Under Maintenance</h1>
+    <p>Diamond Spaders is currently under maintenance. Please check back later.</p>
+    <a class="signin" href="/register?login=1" style="opacity:.45;font-size:12px;text-decoration:none">Sign in</a>
   </div>
 </div>
 </body>
 </html>`;
 
+// Controlled only by MAINTENANCE_MODE above, so a stray Pages env var can't quietly reopen the site.
 function isMaintenance(env) {
-  const v = String(env.MAINTENANCE || "").toLowerCase();
-  if (v === "off" || v === "0" || v === "false") return false;
-  if (v === "1" || v === "on" || v === "true") return true;
   return MAINTENANCE;
 }
 // Accounts that see an "Under Construction" page instead of the site (lowercase).
 const UNDER_CONSTRUCTION_USERS = [];
 const UC_HTML = MAINT_HTML
   .replace("Undergoing Maintenance</title>", "Under Construction</title>")
-  .replace("<h1>Undergoing Maintenance</h1>", "<h1>Under Construction</h1>")
+  .replace("<h1>Under Maintenance</h1>", "<h1>Under Construction</h1>")
   .replace("Diamond Spaders is undergoing maintenance — back soon.", "This page is under construction — check back soon.")
-  .replace('<a class="signin" href="/register?login=1">Sign in</a>', "");
+  .replace('<a class="signin" href="/register?login=1" style="opacity:.45;font-size:12px;text-decoration:none">Sign in</a>', "");
 function isUnderConstruction(user) {
   return !!(user && UNDER_CONSTRUCTION_USERS.includes(String(user.username || "").toLowerCase()));
 }
@@ -92,12 +93,12 @@ function ucResponse(path) {
   return new Response(UC_HTML, { status: 200, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
 }
 function isOwner(user) {
-  return !!(user && String(user.username || "").toLowerCase() === OWNER_NAME);
+  return !!(user && OWNER_NAMES.includes(String(user.username || "").trim().toLowerCase()));
 }
 function maintResponse(path) {
   const headers = { "Cache-Control": "no-store", "Retry-After": "3600" };
   if (path.startsWith("/api/")) {
-    return new Response(JSON.stringify({ error: "Diamond Spaders is undergoing maintenance — back soon" }), {
+    return new Response(JSON.stringify({ ok: false, error: "Under maintenance" }), {
       status: 503, headers: { ...headers, "Content-Type": "application/json" },
     });
   }
@@ -149,8 +150,9 @@ export async function onRequest(ctx) {
   const path = decodeURIComponent(url.pathname);
 
   // Server-to-server bypass for our own backup jobs (secret header, never sent to browsers).
+  // Disabled while maintenance is on so nothing but the owner can read the site.
   const svc = request.headers.get("X-DS-Service");
-  if (svc && env.SERVICE_TOKEN && svc === env.SERVICE_TOKEN) return next();
+  if (!isMaintenance(env) && svc && env.SERVICE_TOKEN && svc === env.SERVICE_TOKEN) return next();
 
   if (isMaintenance(env)) {
     if (MAINT_OPEN.some((r) => r.test(path))) {

@@ -33,10 +33,17 @@ const ASK_PUBLIC_PATHS = [/^\/ask\/?$/, /^\/ask\/index\.html$/, /^\/api\/ask\/?$
 // Only what the owner needs to sign in on a fresh browser/device, plus the assets that login page loads.
 // Sign-up (/api/auth/register), email confirmation and /admin are NOT open during maintenance.
 const MAINT_OPEN = [
-  /^\/register(\.html)?\/?$/,
-  /^\/api\/auth\/(login|logout|me|forgot)\/?$/,
-  /^\/dsaltbanner\.png$/, /^\/gc\.js$/, /^\/favicon\.ico$/, /^\/fonts\//, /^\/CNAME$/,
+  ["GET", /^\/register(\.html)?\/?$/],
+  // Auth endpoints only for the methods they actually handle: a GET they don't handle falls through to the home page.
+  ["POST", /^\/api\/auth\/(login|logout|forgot)\/?$/],
+  ["GET", /^\/api\/auth\/me\/?$/],
+  // Assets the maintenance page and login page load. (No favicon.ico: the site has none, so it falls through to the home page.)
+  ["ANY", /^\/dsaltbanner\.png$/], ["ANY", /^\/gc\.js$/], ["ANY", /^\/fonts\//],
 ];
+function maintOpen(method, path) {
+  const m = method === "HEAD" ? "GET" : method;
+  return MAINT_OPEN.some(([mm, r]) => (mm === "ANY" || mm === m) && r.test(path));
+}
 
 const MAINT_HTML = `<!doctype html>
 <html lang="en">
@@ -155,7 +162,7 @@ export async function onRequest(ctx) {
   if (!isMaintenance(env) && svc && env.SERVICE_TOKEN && svc === env.SERVICE_TOKEN) return next();
 
   if (isMaintenance(env)) {
-    if (MAINT_OPEN.some((r) => r.test(path))) {
+    if (maintOpen(request.method, path)) {
       const res = await next();
       if (/^\/register(\.html)?\/?$/.test(path)) return hideSignup(res);
       return res;
@@ -168,7 +175,7 @@ export async function onRequest(ctx) {
 
   // Under-construction accounts are blocked everywhere, public pages included,
   // except sign-in/out and the few assets the Under Construction page uses.
-  if ((request.headers.get("Cookie") || "").includes("ds_session") && !MAINT_OPEN.some((r) => r.test(path))) {
+  if ((request.headers.get("Cookie") || "").includes("ds_session") && !maintOpen(request.method, path)) {
     let ucUser = null;
     try { if (env.DB) ucUser = await currentUser(request, env); } catch (e) { console.error("uc", e); }
     if (isUnderConstruction(ucUser)) return ucResponse(path);

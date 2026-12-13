@@ -12,12 +12,39 @@
     return '<div style="padding:14px 10px;background:' + bg + '; display:flex;align-items:center;"><a href="' + a.getAttribute("href")
       + '" style="color:#fbe646;font-size:22px;font-weight:800;text-decoration:underline;">more</a></div>';
   }
+  var ALL_DAYS = [];                                                    // set by apply(): every day /api/live returned
+  function cellTexts(root) {
+    var out = [];
+    var cells = root.querySelectorAll(':scope > div:not([style*="grid-column"])');
+    for (var i = 0; i < cells.length; i++) {
+      var t = (cells[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      t = t.replace(/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday) /, "");   // older days label cells with the weekday
+      if (t && t !== "more") out.push(t);
+    }
+    return out;
+  }
+  function dayTexts(d) {
+    var t = document.createElement("template");
+    t.innerHTML = "<div>" + ((d && d.cells) || []).join("") + "</div>";
+    return cellTexts(t.content.firstChild);
+  }
+  function showsOtherDay(grid, day) {
+    var shown = cellTexts(grid).join("\n");
+    if (!shown) return false;
+    if (shown === dayTexts(day).join("\n")) return false;          // same day's winners: keep the guard
+    for (var i = 0; i < ALL_DAYS.length; i++) {
+      if (ALL_DAYS[i] !== day && shown === dayTexts(ALL_DAYS[i]).join("\n")) return true;
+    }
+    return false;
+  }
   function put(grid, day, withTrail) {
     if (!grid || !day) return;
     var tmp = document.createElement("div"); tmp.innerHTML = day.heading_html;
     var sameDay = heading(grid) === tmp.textContent.trim();
     var had = cellsShown(grid) - (trail(grid, "") ? 1 : 0);
-    if (sameDay && day.cells.length < had) return;                       // never take winners away
+    // never take winners away -- unless the grid is still showing an EARLIER day's winners under the same
+    // "TODAY'S WINNERS" heading (page built yesterday, new day has fewer winners so far): then roll over.
+    if (sameDay && day.cells.length < had && !showsOtherDay(grid, day)) return;
     var html = day.heading_html + (day.cells.length ? day.cells.join("") : day.empty_html)
       + (withTrail && day.cells.length ? trail(grid, day.cells.length % 2 === 0 ? BG_EVEN : "#000") : "");
     var want = norm(html);
@@ -26,6 +53,7 @@
   function apply(d) {
     if (!d || !d.ok || !d.days || !d.today) return;
     var keys = Object.keys(d.days).sort().reverse();          // [today, yesterday, day before]
+    ALL_DAYS = keys.map(function (k) { return d.days[k]; });
     var today = d.days[keys[0]] || { cells: [] };
     var has = today.cells && today.cells.length > 0;          // roll over only once today has its first winner
     put(document.getElementById("ds-winners-today"), d.days[has ? keys[0] : keys[1]], false);

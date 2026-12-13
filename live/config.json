@@ -206,6 +206,7 @@
 "CaNdY_CaNe_LaNe": "https://diamondspaders.online/CaNdY_CaNe_LaNe-ava.png",
 "Caroline": "https://diamondspaders.online/Caroline-ava.png",
 "HapEturkeyDay": "https://diamondspaders.online/HapEturkeyDay-ava.png",
+"HouseOfBags": "https://diamondspaders.online/HouseOfBags-ava.png",
 "I_hate_my_life": "https://diamondspaders.online/I_hate_my_life-ava.png",
 "SILKY_BAHHUMBID": "https://diamondspaders.online/SILKY_BAHHUMBID-ava.png",
 "SSILKK": "https://diamondspaders.online/SILKROLLZ-ava.png",
@@ -214,6 +215,7 @@
 "WinLoseWhoCares": "https://diamondspaders.online/WinLoseWhoCares-ava.png",
 "bADguY_duh": "https://diamondspaders.online/bADguY_duh-ava.png",
 "badguy": "https://diamondspaders.online/badguy-ava.png",
+"houseofbags": "https://diamondspaders.online/HouseOfBags-ava.png",
 "itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png",
 "mikeysback": "https://diamondspaders.online/mikeysback-ava.png"
 },
@@ -397,22 +399,10 @@
 }
 ],
 "fonts": {
-"10:15 AM|badguy_duh": 20,
 "10:15 AM|makinpa": 22,
-"11:15 AM|apearl_521": 20,
 "11:15 AM|ochwiay": 22,
-"11:15 PM|artistandwriter": 18,
-"12:15 PM|sumpin2du": 22,
 "1:15 PM|bluangel1950": 20,
-"1:15 PM|waskelwabbit": 20,
-"2:15 PM|badguy_duh": 20,
-"2:15 PM|tatsujin": 22,
-"3:15 PM|looks__": 22,
-"4:15 PM|aa94": 22,
-"6:15 PM|poppsv": 22,
-"8:15 AM|santa_mak": 22,
-"8:15 PM|ssilkk": 22,
-"9:15 AM|trifolium": 22
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",

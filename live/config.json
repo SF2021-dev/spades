@@ -178,6 +178,7 @@
 "11963967": "LETS PLAY",
 "11964110": "Too_fun",
 "11964122": "Okie Dokie",
+"11964177": "Plan9FromSantaMonica",
 "11964282": "GreatDealer",
 "11964333": "Nighters",
 "11964334": "We Can Do This🏆",
@@ -187,12 +188,16 @@
 "11964342": "Old Pw",
 "11964343": "We Can Do This 🏆",
 "11964344": "13SPADESSEDAPS31",
+"11964353": "SANTAS HELPERS",
+"11964355": "HOLIDAY FUN",
 "11964360": "Zippy doda Day",
 "11964439": "*We*R*On^Fire*",
 "11964458": "Trying To Move Up 🏆",
 "11964581": "EnLAURA",
 "11964589": "13 13 13 13 13",
-"11964592": "123"
+"11964592": "123",
+"11965173": "httc",
+"11965301": "We Can Do This 🏆"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -267,6 +272,7 @@
 "hardwuudmania": "https://diamondspaders.online/Hardwuudmania-ava.png",
 "hotandspicey69": "https://diamondspaders.online/Hotandspicey69-ava.png",
 "houdini": "https://diamondspaders.online/houdini-ava.png",
+"houseofbags": "https://diamondspaders.online/HouseOfBags-ava.png",
 "huskernut50265": "https://diamondspaders.online/huskernut50265-ava.png",
 "hzleyes1019": "https://diamondspaders.online/Hzleyes1019-ava.png",
 "i_hate_my_life": "https://diamondspaders.online/I_hate_my_life-ava.png",
@@ -609,27 +615,13 @@
 "11957765": "CUT",
 "11957950": "CUT",
 "11957951": "CUT",
-"11958070": "CUT",
 "11958083": "SINGLES",
 "11958091": "CUT",
 "11958093": "CUT",
 "11958094": "CUT",
-"11958180": "CUT",
-"11958193": "CUT",
-"11958194": "SUI PASS 2",
-"11958195": "LOSER WINS",
-"11958198": "CUT",
-"11958215": "REG PARTNERS",
-"11958243": "SINGLES",
-"11958244": "CUT",
 "11958245": "CUT",
 "11958246": "CUT",
-"11958273": "CUT",
 "11958274": "PAB SUI PASS 2",
-"11958275": "REG PARTNERS",
-"11958322": "CUT",
-"11958329": "SUI PASS 2",
-"11958342": "CUT",
 "11958367": "CUT",
 "11958368": "CUT",
 "11958369": "SUI PASS 2",
@@ -1077,8 +1069,6 @@
 "11964122": "SUI PASS 2",
 "11964177": "SUI PASS 2",
 "11964178": "SUI PASS 2",
-"11964179": "REG PARTNERS",
-"11964186": "SUI PASS 2",
 "11964197": "SINGLES",
 "11964199": "CUT",
 "11964200": "CUT",
@@ -1119,7 +1109,6 @@
 "11964351": "CUT",
 "11964352": "CUT",
 "11964353": "SUI PASS 2",
-"11964354": "CUT",
 "11964355": "REG PARTNERS",
 "11964356": "CUT",
 "11964357": "CUT",
@@ -1156,6 +1145,10 @@
 "11965133": "CUT",
 "11965173": "REG PARTNERS",
 "11965174": "CUT",
+"11965301": "REG PARTNERS",
+"11965303": "CUT",
+"11965359": "REG PARTNERS",
+"11965375": "SUI PASS 2",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3322,6 +3315,14 @@
 "MyBagsRGucci",
 "MEL1c1ous_1"
 ],
+"11964177": [
+"bADguY_duh",
+"Eager_1"
+],
+"11964178": [
+"overthehill123",
+"BigDaddyKool68"
+],
 "11964197": [
 "flipflopgirlsc"
 ],
@@ -3354,6 +3355,9 @@
 ],
 "11964213": [
 "Santa_MaK"
+],
+"11964214": [
+"muziklvr"
 ],
 "11964215": [
 "TATSUJIN"
@@ -3406,6 +3410,9 @@
 "illbid13",
 "XSuicide_BlondeX"
 ],
+"11964347": [
+"Khan01"
+],
 "11964348": [
 "SSILKK"
 ],
@@ -3421,9 +3428,29 @@
 "11964352": [
 "DaHwRoOkIe"
 ],
+"11964353": [
+"madrat",
+"chameleon3388"
+],
+"11964355": [
+"AceyLynn",
+"DetroitLionsRule"
+],
+"11964356": [
+"AA94"
+],
 "11964360": [
 "Lookslikeapickel",
 "MEL1c1ous_1"
+],
+"11964383": [
+"waskelwabbit"
+],
+"11964384": [
+"trifolium"
+],
+"11964385": [
+"Huskernut50265"
 ],
 "11964439": [
 "Phoenix_On_Fire",
@@ -3493,6 +3520,9 @@
 "11964990": [
 "AA94"
 ],
+"11965124": [
+"AA94"
+],
 "11965131": [
 "AA94"
 ],
@@ -3501,6 +3531,17 @@
 ],
 "11965133": [
 "Santa_MaK"
+],
+"11965173": [
+"booradly",
+"MsZigs"
+],
+"11965174": [
+"SoloRyder"
+],
+"11965301": [
+"HouseOfBags",
+"Khan01"
 ]
 },
 "subtitles": {

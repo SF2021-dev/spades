@@ -7,14 +7,14 @@ const OPEN = [/^\/downloads\/Buzz(Christine|Judy|Dennis)-Windows\.zip$/, /^\/adm
   // Public start pages (no login) + the assets they load.
   /^\/start2?(\.html)?\/?$/, /^\/start2\/(index\.html)?$/, /^\/start2\/icons\//, /^\/icons\//,
     /^\/startb(\.html)?\/?$/, /^\/startb\/(index\.html)?$/,
-  /^\/api\/live\/?$/, /^\/api\/startlayout\/?$/, /^\/api\/startbuzz\/?$/, /^\/startbuzz\.js$/, /^\/buzz\.wav$/, /^\/buzz\.mp3$/, /^\/startmenu\.js$/, /^\/wxloc\.js$/, /^\/alerts\.js$/, /^\/alert-sounds\//, /^\/[^\/]+-ava\.png$/, /^\/avatars\.json$/, /^\/start-bg\.jpg$/, /^\/start-bg\//, /^\/start2-bg\.jpg$/, /^\/bing-today\.jpg$/,
+  /^\/api\/live\/?$/, /^\/api\/startlayout\/?$/, /^\/start-icon-rows\.js$/, /^\/api\/img\/st[A-Za-z0-9_-]+$/, /^\/api\/startbuzz\/?$/, /^\/startbuzz\.js$/, /^\/buzz\.wav$/, /^\/buzz\.mp3$/, /^\/startmenu\.js$/, /^\/wxloc\.js$/, /^\/alerts\.js$/, /^\/alert-sounds\//, /^\/[^\/]+-ava\.png$/, /^\/avatars\.json$/, /^\/start-bg\.jpg$/, /^\/start-bg\//, /^\/start2-bg\.jpg$/, /^\/bing-today\.jpg$/,
   // Public blog (BadGuy) + its post data.
   /^\/blog\/?$/, /^\/blog\/(index\.html|posts\.json)$/];
 
 // MAINTENANCE_MODE (Dec 12, 2026, Dennis: hide the whole site behind an Under Maintenance page for everyone but him).
 // true  = every page and API returns the Under Maintenance page (503), except for the site owner's signed-in account.
 // false = reopens the site to everyone (the old registration setting below still applies).
-const MAINTENANCE_MODE = true; // Set false to reopen the site to everyone
+const MAINTENANCE_MODE = false; // Dec 14, 2026, Dennis: remove maintenance block. Set false to reopen the site to everyone
 const MAINTENANCE = MAINTENANCE_MODE;
 // Dennis's site accounts (lowercase). Any of these signed in sees the normal site during maintenance.
 const OWNER_NAMES = ["ochwiay", "badguy", "badguy_duh"];
@@ -28,7 +28,7 @@ const ASK_PUBLIC = true;
 // true  = restores the old gate (unregistered visitors are sent to /register).
 // Accounts, sessions, /register and /api/auth/* are untouched either way. Admin (/admin, own password),
 // owner-only APIs, and the private/group chat identity checks keep their own protection regardless.
-const REQUIRE_REGISTRATION = false;
+const REQUIRE_REGISTRATION = true; // Dec 14, 2026, Dennis: "return to log in requirement" (restores the gate from before Dec 11).
 const ASK_PUBLIC_PATHS = [/^\/ask\/?$/, /^\/ask\/index\.html$/, /^\/api\/ask\/?$/];
 // Only what the owner needs to sign in on a fresh browser/device, plus the assets that login page loads.
 // Sign-up (/api/auth/register), email confirmation and /admin are NOT open during maintenance.

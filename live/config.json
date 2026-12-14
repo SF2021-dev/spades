@@ -170,6 +170,7 @@
 "11963332": "ROAD RAGE",
 "11963335": "Here To Win",
 "11963337": "Nighters",
+"11963340": "13 13 13 13 13",
 "11963757": "BILL N JAN",
 "11963758": "10bags",
 "11963759": "Okie Dokie",
@@ -339,7 +340,7 @@
 "slovell_too": "https://diamondspaders.online/slovell_too-ava.png",
 "soloryder": "https://diamondspaders.online/soloryder-ava.png",
 "spademav": "https://diamondspaders.online/SpadeMav-ava.png",
-"ssilkk": "https://diamondspaders.online/SSILKK-ava.png",
+"ssilkk": "https://diamondspaders.online/SILKROLLZ-ava.png",
 "sumpin2du": "https://diamondspaders.online/Sumpin2du-ava.png",
 "sunshinegal63": "https://diamondspaders.online/SunshineGal63-ava.png",
 "tatsujin": "https://diamondspaders.online/TATSUJIN-ava.png",
@@ -1062,8 +1063,6 @@
 "11964214": "CUT",
 "11964215": "CUT",
 "11964216": "CUT",
-"11964217": "CUT",
-"11964218": "SINGLES",
 "11964219": "CUT",
 "11964221": "CUT",
 "11964225": "SINGLES",
@@ -3144,6 +3143,13 @@
 ],
 "11963339": [
 "REALLY_WHY"
+],
+"11963340": [
+"illbid13",
+"Laura2026"
+],
+"11963341": [
+"waskelwabbit"
 ],
 "11963363": [
 "SSILKK"

@@ -5,7 +5,8 @@ import { currentUser, renewSession } from "./_shared/auth.js";
 const OPEN = [/^\/downloads\/Buzz(Christine|Judy|Dennis)-Windows\.zip$/, /^\/admin\/?$/, /^\/register(\.html)?\/?$/, /^\/api\/auth\//, /^\/dsaltbanner\.png$/, /^\/gc\.js$/, /^\/chat\/empty-bg\.(jpg|svg|png)$/, /^\/api\/count/,
   /^\/favicon\.ico$/, /^\/fonts\//, /^\/CNAME$/,
   // Public start pages (no login) + the assets they load.
-  /^\/start2?(\.html)?\/?$/, /^\/start2\/(index\.html)?$/, /^\/start2\/icons\//, /^\/icons\//,
+  /^\/start2?(\.html)?\/?$/, /^\/start-2\/?$/,  // alias redirected to /start2/ by _redirects
+ /^\/start2\/(index\.html)?$/, /^\/start2\/icons\//, /^\/icons\//,
     /^\/startb(\.html)?\/?$/, /^\/startb\/(index\.html)?$/,
   /^\/api\/live\/?$/, /^\/api\/startlayout\/?$/, /^\/start-icon-rows\.js$/, /^\/api\/img\/st[A-Za-z0-9_-]+$/, /^\/api\/startbuzz\/?$/, /^\/startbuzz\.js$/, /^\/buzz\.wav$/, /^\/buzz\.mp3$/, /^\/startmenu\.js$/, /^\/wxloc\.js$/, /^\/alerts\.js$/, /^\/alert-sounds\//, /^\/[^\/]+-ava\.png$/, /^\/avatars\.json$/, /^\/start-bg\.jpg$/, /^\/start-bg\//, /^\/start2-bg\.jpg$/, /^\/bing-today\.jpg$/,
   // Public blog (BadGuy) + its post data.

@@ -160,6 +160,7 @@
 "11962691": "13 13 13 13 13",
 "11962721": "Nighters",
 "11962736": "chameleon3388",
+"11962764": "Spades Team",
 "11963046": "Old Pw",
 "11963047": "Mistletoes hugs",
 "11963048": "Good Times",
@@ -212,6 +213,7 @@
 "Badguy": "https://diamondspaders.online/badguy-ava.png",
 "CaNdY_CaNe_LaNe": "https://diamondspaders.online/CaNdY_CaNe_LaNe-ava.png",
 "Caroline": "https://diamondspaders.online/Caroline-ava.png",
+"DwarfShortage": "https://diamondspaders.online/DwarfShortage-ava.png",
 "HapEturkeyDay": "https://diamondspaders.online/HapEturkeyDay-ava.png",
 "HouseOfBags": "https://diamondspaders.online/HouseOfBags-ava.png",
 "I_hate_my_life": "https://diamondspaders.online/I_hate_my_life-ava.png",
@@ -222,6 +224,7 @@
 "WinLoseWhoCares": "https://diamondspaders.online/WinLoseWhoCares-ava.png",
 "bADguY_duh": "https://diamondspaders.online/bADguY_duh-ava.png",
 "badguy": "https://diamondspaders.online/badguy-ava.png",
+"dwarfshortage": "https://diamondspaders.online/DwarfShortage-ava.png",
 "houseofbags": "https://diamondspaders.online/HouseOfBags-ava.png",
 "itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png",
 "mikeysback": "https://diamondspaders.online/mikeysback-ava.png"
@@ -260,6 +263,7 @@
 "diamondslgirl": "https://diamondspaders.online/diamondslgirl-ava.png",
 "ducking_deuces": "https://diamondspaders.online/DuCkInG_DeUcEs-ava.png",
 "duke413": "https://diamondspaders.online/Duke413-ava.png",
+"dwarfshortage": "https://diamondspaders.online/DwarfShortage-ava.png",
 "eager_1": "https://diamondspaders.online/Eager_1-ava.png",
 "easyone23": "https://diamondspaders.online/EasyOne23-ava.png",
 "egammer": "https://diamondspaders.online/EgammeR-ava.png",
@@ -311,6 +315,7 @@
 "margomoo": "https://diamondspaders.online/MargoMoo-ava.png",
 "me6052": "https://diamondspaders.online/Me6052-ava.png",
 "mel1c1ous_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
+"melicious_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
 "mikeysback": "https://diamondspaders.online/mikeysback-ava.png",
 "mrwilllson": "https://diamondspaders.online/MrWilllson-ava.png",
 "mszigs": "https://diamondspaders.online/MsZigs-ava.png",
@@ -341,7 +346,7 @@
 "silky_sparkle": "https://diamondspaders.online/SiLkY_SpArKlE-ava.png",
 "skippyjjones": "https://diamondspaders.online/SkippyJJones-ava.png",
 "slovell_too": "https://diamondspaders.online/slovell_too-ava.png",
-"soloryder": "https://diamondspaders.online/soloryder-ava.png",
+"soloryder": "https://diamondspaders.online/SOLORYDER-ava.png",
 "spademav": "https://diamondspaders.online/SpadeMav-ava.png",
 "ssilkk": "https://diamondspaders.online/SILKROLLZ-ava.png",
 "sumpin2du": "https://diamondspaders.online/Sumpin2du-ava.png",
@@ -3043,6 +3048,10 @@
 ],
 "11962747": [
 "EllisDee56"
+],
+"11962764": [
+"Player88141",
+"DwarfShortage"
 ],
 "11962879": [
 "Ochwiay"

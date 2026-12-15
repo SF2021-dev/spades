@@ -414,18 +414,10 @@
 }
 ],
 "fonts": {
-"10:15 AM|eager_1": 22,
 "10:15 AM|makinpa": 22,
 "11:15 AM|ochwiay": 22,
-"11:15 AM|tatsujin": 22,
 "1:15 PM|bluangel1950": 20,
-"1:15 PM|waskelwabbit": 20,
-"2:15 PM|tatsujin": 22,
-"3:15 PM|diamondslgirl": 18,
-"6:15 PM|setyourself410": 18,
-"8:15 AM|huskernut50265": 18,
-"8:15 PM|waskelwabbit": 20,
-"9:15 AM|dahwrookie": 20
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",
@@ -1149,6 +1141,12 @@
 "11965714": "SINGLES",
 "11965715": "SINGLES",
 "11965720": "CUT",
+"11965728": "CUT",
+"11965729": "CUT",
+"11965730": "CUT",
+"11965731": "CUT",
+"11965733": "SUI PASS 2",
+"11965736": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3371,6 +3369,9 @@
 "DementedWench"
 ],
 "11964115": [
+"bADguY_duh"
+],
+"11964118": [
 "bADguY_duh"
 ],
 "11964122": [

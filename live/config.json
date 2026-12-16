@@ -320,7 +320,6 @@
 "margomoo": "https://diamondspaders.online/MargoMoo-ava.png",
 "me6052": "https://diamondspaders.online/Me6052-ava.png",
 "mel1c1ous_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
-"melicious_1": "https://diamondspaders.online/MEL1c1ous_1-ava.png",
 "mikeysback": "https://diamondspaders.online/mikeysback-ava.png",
 "mrwilllson": "https://diamondspaders.online/MrWilllson-ava.png",
 "mszigs": "https://diamondspaders.online/MsZigs-ava.png",
@@ -352,9 +351,9 @@
 "silky_sparkle": "https://diamondspaders.online/aceinblack-ava.png",
 "skippyjjones": "https://diamondspaders.online/SkippyJJones-ava.png",
 "slovell_too": "https://diamondspaders.online/slovell_too-ava.png",
-"soloryder": "https://diamondspaders.online/SOLORYDER-ava.png",
+"soloryder": "https://diamondspaders.online/soloryder-ava.png",
 "spademav": "https://diamondspaders.online/SpadeMav-ava.png",
-"ssilkk": "https://diamondspaders.online/SSILKK-ava.png",
+"ssilkk": "https://diamondspaders.online/SILKROLLZ-ava.png",
 "sumpin2du": "https://diamondspaders.online/Sumpin2du-ava.png",
 "sunshinegal63": "https://diamondspaders.online/SunshineGal63-ava.png",
 "tatsujin": "https://diamondspaders.online/TATSUJIN-ava.png",
@@ -1161,6 +1160,7 @@
 "11965896": "CUT",
 "11965897": "CUT",
 "11965929": "CUT",
+"11965962": "REG PARTNERS",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3712,6 +3712,9 @@
 ],
 "11965817": [
 "TiZ_da_Season"
+],
+"11965929": [
+"AA94"
 ]
 },
 "subtitles": {

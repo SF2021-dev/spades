@@ -417,21 +417,10 @@
 }
 ],
 "fonts": {
-"10:15 AM|badguy_duh": 20,
 "10:15 AM|makinpa": 22,
-"11:15 AM|madrat": 22,
 "11:15 AM|ochwiay": 22,
-"11:15 PM|shirkzelda": 20,
-"12:15 PM|diamondslgirl": 18,
 "1:15 PM|bluangel1950": 20,
-"1:15 PM|ellisandrew80": 18,
-"2:15 PM|tatsujin": 22,
-"2:15 PM|treco521": 22,
-"3:15 PM|dwarfshortage": 18,
-"6:15 PM|huskernut50265": 18,
-"8:15 AM|gizimo": 22,
-"8:15 PM|soloryder": 22,
-"9:15 AM|jaws33": 22
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",
@@ -1171,6 +1160,7 @@
 "11965833": "PAB SUI PASS 2",
 "11965896": "CUT",
 "11965897": "CUT",
+"11965929": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3211,6 +3201,9 @@
 "11963337": [
 "Ellisandrew80",
 "XSuicide_BlondeX"
+],
+"11963338": [
+"apearl_521"
 ],
 "11963339": [
 "REALLY_WHY"

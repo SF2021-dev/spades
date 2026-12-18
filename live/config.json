@@ -423,19 +423,9 @@
 ],
 "fonts": {
 "10:15 AM|makinpa": 22,
-"10:15 AM|santa_mak": 22,
 "11:15 AM|ochwiay": 22,
-"11:15 AM|trifolium": 22,
-"11:15 PM|badguy_duh": 20,
-"12:15 PM|tiz_da_season": 18,
-"1:15 PM|aa94": 22,
 "1:15 PM|bluangel1950": 20,
-"2:15 PM|tatsujin": 22,
-"2:15 PM|trifolium": 22,
-"3:15 PM|dahwrookie": 20,
-"8:15 AM|coastalkat": 20,
-"8:15 PM|badguy_duh": 20,
-"9:15 AM|apearl_521": 20
+"2:15 PM|tatsujin": 22
 },
 "hidden": [
 "11953885",
@@ -1197,6 +1187,11 @@
 "11966140": "CUT",
 "11966245": "CUT",
 "11966256": "CUT",
+"11966261": "PAB SUI PASS 2",
+"11966262": "CUT",
+"11966265": "SINGLES",
+"11966266": "CUT",
+"11966267": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3767,6 +3762,9 @@
 "11965705": [
 "AA94"
 ],
+"11965714": [
+"AA94"
+],
 "11965720": [
 "TiZ_da_Season"
 ],
@@ -3775,6 +3773,12 @@
 ],
 "11965729": [
 "SoloRyder"
+],
+"11965730": [
+"PotSayHiToKettle"
+],
+"11965731": [
+"bADguY_duh"
 ],
 "11965737": [
 "bADguY_duh",
@@ -3835,6 +3839,18 @@
 ],
 "11966091": [
 "AA94"
+],
+"11966140": [
+"Sumpin2du"
+],
+"11966245": [
+"AA94"
+],
+"11966261": [
+"DiamondsLGirl"
+],
+"11966262": [
+"TheKhan"
 ]
 },
 "subtitles": {

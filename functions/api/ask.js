@@ -2524,6 +2524,215 @@ function tdAdditionIntent(q) {
   return /\b(?:additions?|added|new|newest|since)\b/i.test(s);
 }
 
+
+// ---------------- hosting by a named player (Dec 17, 2026)
+// "has ms_ace_1 hosted at ams in the past month", "how many tours has EgammeR hosted this week",
+// "when did X last host", "which tours did I run at hardwood". Source: /ask/hosts.json (host/TD per tour,
+// built by ask_hosts.py from the calendar feed, which matches the TD on each tour's main page) plus the
+// live calendar for the recent weeks, so newly added tours are included.
+const HOST_VERB = "(?:host(?:ed|ing|s)?|r[au]n|running|td'?d|directed|direct)";
+function hostPlayerIntent(q) {
+  const s = String(q || "");
+  if (!new RegExp("\\b" + HOST_VERB + "\\b", "i").test(s)) return false;
+  if (/\bwho\b|\bwhich\s+(?:td|host|player)\b/i.test(s)) return false;            // "who hosted ..." = tour / leaderboard question
+  if (/\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b|\b\d{1,2}:\d{2}\b/i.test(s)) return false; // a specific tour time
+  if (/\bmost\b|\btop\s+\d*\b|\bleaderboard\b/i.test(s)) return false;
+  const V = HOST_VERB;
+  return new RegExp("\\b(?:has|have|had|did|does|do|will|is|was|are)\\s+\\S+(?:\\s+\\S+){0,2}?\\s+(?:ever\\s+|never\\s+)?" + V + "\\b", "i").test(s)
+    || new RegExp("\\bhow\\s+(?:many|often)\\b[\\s\\S]*\\b" + V + "\\b", "i").test(s)
+    || new RegExp("\\bwhen\\s+(?:did|was|has|will|is)\\b[\\s\\S]*\\b" + V + "\\b", "i").test(s)
+    || new RegExp("\\b(?:what|which|list)\\b[\\s\\S]*\\btours?\\b[\\s\\S]*\\b" + V + "\\b", "i").test(s)
+    || new RegExp("^\\s*@?[A-Za-z][\\w.\\-]{1,24}(?:'s)?\\s+(?:has\\s+|have\\s+)?" + V + "\\b", "i").test(s)
+    || /\b(?:tours?\s+)?(?:hosted|run|directed)\s+by\s+@?\w/i.test(s)
+    || /\b(?:my|his|her|their)\s+(?:hosted\s+tours|hosting)\b/i.test(s);
+}
+function leaguesInQ(q) {
+  const s = " " + String(q || "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+  const hits = [];
+  for (const [slug, names] of Object.entries(REG.leagues)) {
+    for (const n of [slug, ...names]) {
+      const k = n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      if (!k) continue;
+      const i = s.indexOf(" " + k + " ");
+      if (i >= 0) { hits.push({ slug, i }); break; }
+    }
+  }
+  return [...new Set(hits.sort((a, b) => a.i - b.i).map(h => h.slug))];
+}
+const HOST_STOP = /^(?:the|a|an|any|all|ever|never|tours?|tournaments?|at|in|on|for|of|by|to|this|last|past|today|yesterday|week|month|year|hosted|host|run|ran|td|be|been|being|scheduled|upcoming|next|most|many|often|recently|lately)$/i;
+function hostPlayerFromQ(q, me) {
+  const V = HOST_VERB;
+  const pats = [
+    new RegExp("\\b(?:has|have|had|did|does|do|will|is|was|are)\\s+@?([A-Za-z0-9][\\w.\\-]{0,24})\\s+(?:ever\\s+|never\\s+)?" + V + "\\b", "i"),
+    new RegExp("\\b(?:hosted|run|directed)\\s+by\\s+@?([A-Za-z0-9][\\w.\\-]{0,24})", "i"),
+    new RegExp("\\b(?:when|what|which)\\s+(?:did|was|has|will|is)\\s+@?([A-Za-z0-9][\\w.\\-]{0,24})\\s+(?:last\\s+|ever\\s+)?" + V + "\\b", "i"),
+    new RegExp("^\\s*@?([A-Za-z0-9][\\w.\\-]{0,24})(?:'s)?\\s+(?:has\\s+|have\\s+)?" + V + "\\b", "i"),
+    new RegExp("\\bhow\\s+many\\s+(?:tours?\\s+)?(?:did|has|have|does)\\s+@?([A-Za-z0-9][\\w.\\-]{0,24})\\s+" + V + "\\b", "i"),
+    new RegExp("\\b([A-Za-z0-9][\\w.\\-]{0,24})'s\\s+(?:hosted|hosting)\\b", "i"),
+  ];
+  for (const rx of pats) {
+    const m = q.match(rx);
+    if (!m) continue;
+    const n = m[1];
+    if (isMePronoun(n) || /^we$/i.test(n)) return { me: true, name: me || "" };
+    if (HOST_STOP.test(n) || NOT_PLAYER.test(n) || leaguesInQ(n).length) continue;
+    return { name: n };
+  }
+  if (SAYS_ME.test(q)) return { me: true, name: me || "" };
+  const np = namedPlayersInQ(q).filter(n => !leaguesInQ(n).length);
+  if (np.length === 1) return { name: np[0] };
+  return { name: "" };
+}
+function hostPeriod(q, now) {
+  const y = +now.date.slice(0, 4);
+  const PERIOD = /\b(today|tonight|yesterday|night|week|month|year|since|between|before|after|until|days?|ago|jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|20\d\d)\b|\d{1,2}\/\d{1,2}/i;
+  const future = /\b(?:upcoming|scheduled|will\s+\S+\s+host|going\s+to\s+host|next\s+(?:week|month)|future)\b/i.test(q);
+  if (/\bnext\s+week\b/i.test(q)) {
+    const wd = new Date(now.date + "T12:00:00Z").getUTCDay(), mon = addDays(now.date, -((wd + 6) % 7));
+    return { from: addDays(mon, 7), to: addDays(mon, 13), future: true, all: false };
+  }
+  if (/\bnext\s+month\b/i.test(q)) {
+    const [yy, mm] = now.date.split("-").map(Number);
+    const ny = mm === 12 ? yy + 1 : yy, nm = mm === 12 ? 1 : mm + 1;
+    return { from: ny + "-" + pad2(nm) + "-01", to: ny + "-" + pad2(nm) + "-" + pad2(monthLast(ny, nm)), future: true, all: false };
+  }
+  if (!PERIOD.test(q)) return { from: "", to: "", future, all: true };
+  if (/\bthis\s+year\b/i.test(q)) return { from: y + "-01-01", to: future ? y + "-12-31" : now.date, future, all: false };
+  if (/\bsince\s+/i.test(q)) {
+    const m = q.match(/\bsince\s+(.+)$/i);
+    const d = m ? dayFromQ(m[1], now) : null;
+    if (d) return { from: d, to: now.date, future, all: false };
+  }
+  let [from, to] = boardPeriod(q, now, {});
+  const wholeCurrent = /\bthis\s+(?:week|month)\b/i.test(q);
+  if (!future && !wholeCurrent && to > now.date) to = now.date;
+  if (wholeCurrent && !future) {
+    // "this week"/"this month": include the rest of the period only as upcoming (handled by caller)
+  }
+  return { from, to, future, all: false };
+}
+const hkey = n => String(n || "").toLowerCase().replace(/\s+/g, "");
+async function playerHosted(q, now, me, ctx) {
+  const who = hostPlayerFromQ(q, me);
+  if (who.me && !who.name) return { info: unknownMeMessage(), final: true };
+  if (!who.name) return { info: 'Name the player, like "has EgammeR hosted at Diamond Spaders this week".', final: true };
+  const H = await loadAskAsset(ctx, "/ask/hosts.json");
+  const stored = (H && Array.isArray(H.tours)) ? H.tours : [];
+  let slugs = leaguesInQ(q);
+  if (!slugs.length || /\b(?:any|all|every|each)\s+(?:of\s+the\s+)?leagues?\b/i.test(q)) slugs = Object.keys(REG.leagues);
+  const P = hostPeriod(q, now);
+  const cfg = await loadCfg(ctx);
+  const graph = aliasGraph(cfg);
+  const want = new Set([...groupOf(who.name, graph)].map(hkey));
+  for (const k of playerKeys(who.name)) want.add(hkey(k));
+  const isWant = td => want.has(hkey(td)) || [...groupOf(td, graph)].some(x => want.has(hkey(x)));
+
+  const map = new Map();
+  for (const r of stored) if (r && r.length >= 6) map.set(r[0] + "|" + r[1], { slug: r[0], id: String(r[1]), date: r[2], time: r[3], td: r[4], status: r[5] });
+  const liveFrom = addDays(now.date, -34);
+  await Promise.all(slugs.map(async slug => {
+    try {
+      const live = await range(slug, liveFrom, addDays(now.date, 14));
+      for (const t of live) map.set(slug + "|" + t.id, { slug, id: String(t.id), date: t.date,
+        time: String(t.h).padStart(2, "0") + ":" + String(t.m).padStart(2, "0"), td: t.td,
+        status: t.status === "cancelled" ? "c" : t.status === "finished" ? "f" : "u" });
+    } catch (_) {}
+  }));
+  const hidden = new Set(((cfg && cfg.hidden) || []).map(String));
+  const nowHM = String(now.time || "00:00").slice(0, 5);
+  const started = t => t.date < now.date || (t.date === now.date && t.time <= nowHM);
+  const all = [...map.values()].filter(t => slugs.includes(t.slug) && t.status !== "c" && t.td && !(t.slug === "diamondspaders" && hidden.has(t.id)))
+    .sort((a, b) => (a.date + a.time) < (b.date + b.time) ? -1 : (a.date + a.time) > (b.date + b.time) ? 1 : 0);
+
+  const dates = stored.map(r => r[2]).sort();
+  const earliest = dates.length ? dates[0] : liveFrom;
+  const from = P.all ? earliest : P.from;
+  let to = P.all ? (P.future ? "9999-12-31" : now.date) : P.to;
+  if (!P.all && !P.future && to > now.date && !/\bthis\s+(?:week|month)\b/i.test(q)) to = now.date;
+  const inWin = t => t.date >= from && t.date <= to;
+  const win = all.filter(inWin);
+  const past = win.filter(t => started(t) && t.date <= now.date);
+  const upcoming = win.filter(t => !(started(t) && t.date <= now.date));
+  const pool = P.future ? win : past;
+  const mine = pool.filter(t => isWant(t.td));
+  const mineUpcoming = P.future ? [] : upcoming.filter(t => isWant(t.td));
+
+  const disp = mine.length ? mine[mine.length - 1].td : (all.filter(t => isWant(t.td)).slice(-1)[0] || {}).td || who.name;
+  const multi = slugs.length > 1;
+  const where = multi ? "in any league" : "at " + leagueName(slugs[0]);
+  const line = t => {
+    const [hh, mm] = t.time.split(":").map(Number);
+    return fmtDate(t.date) + " " + fmtTime(hh || 0, mm || 0) + (multi ? " at " + leagueName(t.slug) : "")
+      + (!(started(t) && t.date <= now.date) ? " (upcoming)" : "");
+  };
+  const listLines = (arr, cap = 25) => {
+    const show = arr.length > cap ? arr.slice(-cap) : arr;
+    return (arr.length > cap ? "(latest " + cap + " of " + arr.length + ")\n" : "") + show.map(t => "- " + line(t)).join("\n");
+  };
+  const toursWord = k => k + " tour" + (k === 1 ? "" : "s");
+  const per = P.all ? "in all recorded tours (since " + fmtDate(earliest) + ")" : periodWords(q, from, to, now);
+
+  const wantsLast = /\bwhen\b/i.test(q) && /\b(?:last|latest|most\s+recent(?:ly)?)\b/i.test(q) || /\blast\s+(?:host|hosted|run|ran|td)/i.test(q);
+  const notes = [];
+  const gapBy = {};
+  // For "when did X last host", a gap only matters if it comes after the last hosted tour found.
+  const lastFound = wantsLast ? all.filter(t => isWant(t.td) && started(t) && t.date <= now.date && (P.all || inWin(t))).slice(-1)[0] : null;
+  for (const g of ((H && Array.isArray(H.gaps)) ? H.gaps : []))
+    if (slugs.includes(g.league) && !(g.to < from || g.from > to) && !(lastFound && g.to < lastFound.date))
+      (gapBy[g.from + "|" + g.to] ||= []).push(leagueName(g.league));
+  for (const [k, names] of Object.entries(gapBy)) {
+    const [a, b] = k.split("|");
+    notes.push("Host records are missing for " + joinAnd(names) + " for " + fmtRange(a, b) + ", so that stretch could not be checked.");
+  }
+  if (from < earliest) notes.push("Host records start on " + fmtDate(earliest) + ".");
+  if (!H) notes.push("(The saved host history could not be read; only the recent calendar was checked.)");
+
+  const n = mine.length;
+  let ans;
+  if (wantsLast) {
+    const hist = all.filter(t => isWant(t.td) && started(t) && t.date <= now.date && (P.all || inWin(t)));
+    if (hist.length) ans = disp + " last hosted " + where + " on " + line(hist[hist.length - 1]) + ".";
+    else {
+      const any = all.filter(t => isWant(t.td) && started(t) && t.date <= now.date);
+      ans = disp + " did not host any tours " + where + " " + per + "." + (any.length ? " The most recent hosted tour on record " + where + " was " + line(any[any.length - 1]) + "." : " No hosted tours " + where + " are on record for " + disp + ".");
+    }
+  } else if (n) {
+    ans = (/\bhow\s+many\b/i.test(q) ? "" : "Yes. ") + disp + " hosted " + toursWord(n) + " " + where + " " + per + ":\n" + listLines(mine);
+  } else {
+    ans = "No. " + disp + " did not host any tours " + where + " " + per + ".";
+    if (!multi) {
+      const cnt = {};
+      for (const t of pool) cnt[t.td] = (cnt[t.td] || 0) + 1;
+      const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+      if (top.length) ans += " The " + (top.length === 1 ? "host" : "hosts") + " listed for " + leagueName(slugs[0]) + " tours in that period: " + top.slice(0, 6).map(([k, v]) => k + " (" + v + ")").join(", ") + (top.length > 6 ? ", and others" : "") + ".";
+    } else {
+      const parts = slugs.map(s => {
+        const c2 = {};
+        for (const t of pool) if (t.slug === s) c2[t.td] = (c2[t.td] || 0) + 1;
+        const e = Object.entries(c2).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        return e.length ? leagueName(s) + ": " + e.map(([k, v]) => k + " (" + v + ")").join(", ") : "";
+      }).filter(Boolean);
+      if (parts.length) ans += " Hosts listed in that period: " + parts.join("; ") + ".";
+    }
+    if (!multi) {
+      const elsewhere = [...map.values()].filter(t => !slugs.includes(t.slug) && t.status !== "c" && isWant(t.td) && inWin(t) && started(t) && t.date <= now.date);
+      if (elsewhere.length) {
+        const by = {};
+        for (const t of elsewhere) by[leagueName(t.slug)] = (by[leagueName(t.slug)] || 0) + 1;
+        ans += " " + disp + " did host " + Object.entries(by).map(([k, v]) => v + " at " + k).join(", ") + " in that period.";
+      }
+    }
+    if (!P.all) {
+      const ever = all.filter(t => isWant(t.td) && started(t) && t.date <= now.date);
+      if (ever.length) ans += " " + disp + "'s most recent hosted tour " + where + " on record: " + line(ever[ever.length - 1]) + ".";
+    }
+  }
+  if (mineUpcoming.length)
+    ans += "\n" + disp + " is also scheduled to host " + toursWord(mineUpcoming.length) + (P.all ? "" : " in that period") + ":\n" + listLines(mineUpcoming, 10);
+  if (notes.length) ans += "\n" + [...new Set(notes)].join(" ");
+  return { info: ans.trim(), final: true, player: disp, leagues: slugs, from, to, hosted: n, upcoming: mineUpcoming.length };
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   let q = "";
   try { q = String((await request.json()).q || "").trim().slice(0, 300); } catch (_) {}
@@ -2531,9 +2740,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const rawQ = q;
   q = normalizeQuestion(q);
   if (tdAdditionIntent(q)) return json({ answer: "egammeR", query: { ask: "td_addition" } });
+  if (hostPlayerIntent(q)) {
+    const ctx = { env, url: request.url, debug: !!env.DEBUG, me: await signedInHandle(request, env) };
+    let hd;
+    try { hd = await playerHosted(q, etNow(), ctx.me, ctx); } catch (_) { hd = { info: "The host records could not be read right now.", final: true }; }
+    return json({ answer: hd.info, query: { ask: "player_hosted", player: hd.player || "", leagues: hd.leagues || [], date_from: hd.from || "", date_to: hd.to || "" }, data: hd });
+  }
   const now = etNow();
   const me = await signedInHandle(request, env);
-  const ansKey = `ans/v19/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
+  const ansKey = `ans/v20/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
   const c = caches.default, ak = new Request("https://ask-cache.local/" + encodeURIComponent(ansKey));
   const hit = await c.match(ak);
   if (hit) return json(await hit.json());

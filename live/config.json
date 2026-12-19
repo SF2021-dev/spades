@@ -216,7 +216,8 @@
 "11965964": "MINI XMAS TREE",
 "11966111": "Wild and Wonderful",
 "11966112": "Okie Dokie",
-"11966113": "Spades Team"
+"11966113": "Spades Team",
+"11966411": "Huff n puff"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1185,6 +1186,8 @@
 "11966416": "CUT",
 "11966417": "SUI PASS 2",
 "11966422": "CUT",
+"11966426": "CUT",
+"11966427": "SUI PASS 2",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3877,6 +3880,13 @@
 ],
 "11966291": [
 "bADguY_duh"
+],
+"11966411": [
+"GreeneggsnSam",
+"HouseOfBags"
+],
+"11966413": [
+"Untouchable_One"
 ]
 },
 "subtitles": {

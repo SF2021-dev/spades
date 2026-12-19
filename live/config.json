@@ -217,7 +217,8 @@
 "11966111": "Wild and Wonderful",
 "11966112": "Okie Dokie",
 "11966113": "Spades Team",
-"11966411": "Huff n puff"
+"11966411": "Huff n puff",
+"11966417": "Okie Dokie"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -1045,6 +1046,7 @@
 "11964351": "CUT",
 "11964352": "CUT",
 "11964353": "SUI PASS 2",
+"11964354": "CUT",
 "11964355": "REG PARTNERS",
 "11964356": "CUT",
 "11964358": "REG PARTNERS",
@@ -3887,6 +3889,10 @@
 ],
 "11966413": [
 "Untouchable_One"
+],
+"11966417": [
+"Laura2026",
+"GreeneggsnSam"
 ]
 },
 "subtitles": {

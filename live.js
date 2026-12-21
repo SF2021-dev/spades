@@ -33,7 +33,11 @@
     if (!shown) return false;
     if (shown === dayTexts(day).join("\n")) return false;          // same day's winners: keep the guard
     for (var i = 0; i < ALL_DAYS.length; i++) {
-      if (ALL_DAYS[i] !== day && shown === dayTexts(ALL_DAYS[i]).join("\n")) return true;
+      if (ALL_DAYS[i] === day) continue;
+      var other = dayTexts(ALL_DAYS[i]).join("\n");
+      if (shown === other) return true;
+      // A page saved earlier in a previous day can be missing that day's later winners.
+      if (other.indexOf(shown + "\n") === 0) return true;
     }
     return false;
   }

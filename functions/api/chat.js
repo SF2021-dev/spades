@@ -14,7 +14,7 @@
 import { storeChatImage, deleteImage } from "../_shared/msgimg.js";
 import { wrap, json, readJson, HttpError, currentUser } from "../_shared/auth.js";
 import { normName, tokenName } from "../_shared/pins.js";
-import { known, ROSTER } from "../_shared/chatnames.js";
+import { known, ROSTER, avatarPlayers } from "../_shared/chatnames.js";
 import { findMember, canonFn } from "../_shared/standings.js";
 const MAX_AUDIO = 1024 * 1024, MAX_TXT = 1000;
 
@@ -46,15 +46,18 @@ export const onRequestGet = wrap(async ({ request, env }) => {
   if (a === "suggest") {
     const qq = String(q.get("q") || "").trim().slice(0, 40); if (!qq) return json({ names: [] });
     const like = qq.replace(/[%_\\]/g, (c) => "\\" + c) + "%";
+    const MAXS = 40;   // Dec 23, 2026: was 10, which could cut off players whose names start with the typed letters
     const seen = new Set(), out = [];
-    const add = (n, src) => { if (n && !seen.has(n.toLowerCase()) && out.length < 10) { seen.add(n.toLowerCase()); out.push({ name: n, src }); } };
+    const add = (n, src) => { if (n && !seen.has(n.toLowerCase()) && out.length < MAXS) { seen.add(n.toLowerCase()); out.push({ name: n, src }); } };
     const run = async (sql) => { try { return (await env.DB.prepare(sql).bind(like).all()).results || []; } catch { return []; } };
     (await run("SELECT username AS n FROM users WHERE verified_at IS NOT NULL AND username LIKE ? ESCAPE '\\' ORDER BY username COLLATE NOCASE LIMIT 10")).forEach((r) => add(r.n, "member"));
     (await run("SELECT name AS n FROM msg_pins WHERE name LIKE ? ESCAPE '\\' LIMIT 10")).forEach((r) => add(r.n, "player"));
     (await run("SELECT DISTINCT name AS n FROM messages WHERE name LIKE ? ESCAPE '\\' LIMIT 10")).forEach((r) => add(r.n, "player"));
     const ql = qq.toLowerCase();
-    ROSTER.filter((n) => n.toLowerCase().startsWith(ql)).forEach((n) => add(n, "player"));
-    if (out.length < 10) ROSTER.filter((n) => n.toLowerCase().includes(ql)).forEach((n) => add(n, "player"));
+    // Known players = roster + everyone with a site avatar (e.g. IGCBAQSWC, who has no account/PIN/board posts).
+    const pool = ROSTER.concat(await avatarPlayers(env));
+    pool.filter((n) => n.toLowerCase().startsWith(ql)).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).forEach((n) => add(n, "player"));
+    pool.filter((n) => n.toLowerCase().includes(ql)).forEach((n) => add(n, "player"));
     return json({ names: out });
   }
   if (a === "check") {

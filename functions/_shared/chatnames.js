@@ -16,3 +16,16 @@ export async function known(env, name) {
   }
   return "";
 }
+// Players who have an avatar file on the site but are missing from /avatars.json (Dec 23, 2026, private chat autofill).
+export const AVATAR_EXTRA = ["AA94", "Artistandwriter", "Caroline", "DuCkInG_DeUcEs", "Fire_N_mY_Bl00d", "GobbleBags", "HapEturkeyDay", "Hzleyes1019", "I_hate_my_life", "Khan01", "Laura2026", "MrWilllson", "Nikosnana2020", "OuT1AnDeR", "ReginaldAnderson", "SILKROLLZ", "SILKY_BAHHUMBID", "SSILKK", "Santa_MaK", "SassyAngel456", "Setyourself410", "SiLkY_SpArKlE", "SpadeMav", "TiZ_da_Season", "TinaBus", "Tokeey1974", "itz_my_ps_fault", "overthehill123", "titleistseemore"];
+// Every player with an avatar on the site (avatars.json + AVATAR_EXTRA), for the private chat name suggestions.
+export async function avatarPlayers(env) {
+  const out = AVATAR_EXTRA.slice();
+  try {
+    if (env.ASSETS) {
+      const r = await env.ASSETS.fetch(new Request("https://x/avatars.json"));
+      if (r.ok) { const m = await r.json(); for (const v of Object.values(m || {})) if (typeof v === "string" && v) out.push(v); }
+    }
+  } catch {}
+  return out;
+}

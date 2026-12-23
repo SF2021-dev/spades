@@ -4,6 +4,7 @@
 import REG from "../../ask/leagues.json";
 import RATES from "../../ask/player_tours.json";
 import H2H from "../../ask/h2h_matches.json";
+import ALLSAVED from "../../ask/all_league_tours.json";
 
 const CAL_URL = "https://www.myleague.com/pages/remote/tournamentCalendar.php";
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120";
@@ -375,9 +376,9 @@ function clockStatus(t, now) {
 function closedDateSpan(q, now) {
   const mon = "(?:january|february|march|april|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|may)";
   const date = "(?:" + mon + "\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:\\s*,?\\s*20\\d{2})?|\\d{1,2}\\/\\d{1,2}(?:\\/\\d{2,4})?|20\\d{2}-\\d{1,2}-\\d{1,2})(?!:\\d)";
-  const m = String(q || "").match(new RegExp("\\b(" + date + ")\\s*(?:to|through|thru|until|till|til|and|[-–—])\\s*(?:the\\s+)?(" + date + "|yesterday)\\b", "i"));
+  const m = String(q || "").match(new RegExp("\\b(" + date + ")\\s*(?:to|through|thru|until|till|til|and|[-–—])\\s*(?:the\\s+)?(" + date + "|yesterday|now|today|present)\\b", "i"));
   if (!m) return null;
-  const a = dayFromQ(m[1], now), b = /^yesterday$/i.test(m[2]) ? addDays(now.date, -1) : dayFromQ(m[2], now);
+  const a = dayFromQ(m[1], now), b = /^yesterday$/i.test(m[2]) ? addDays(now.date, -1) : /^(?:now|today|present)$/i.test(m[2]) ? now.date : dayFromQ(m[2], now);
   if (!a || !b) return null;
   return a <= b ? [a, b] : [b, a];
 }
@@ -709,6 +710,47 @@ async function toursForBoard(slug, from, to, now, official, ctx) {
   } else {
     for (let d = from; d <= to && d <= now.date; d = addDays(d, 1))
       if (!have.has(d)) missing.push(d);
+    // Other leagues (Team T Friends, Hardwood/Just4Fun, AMS, Fantasy Spaders): the live calendar drops older
+    // days, and for some leagues (Team T Friends) it lists only the winning team name, not the players.
+    // Fill missing tours, and missing or team-only winners, from the saved all-league records.
+    if (slug !== "dagreathoudini" && typeof ALLSAVED !== "undefined" && ALLSAVED && Array.isArray(ALLSAVED.tours)) {
+      const byId = new Map(cal.map(t => [String(t.id), t]));
+      let lgFrom = "", lgTo = "";
+      for (const row of ALLSAVED.tours) {
+        const [lg, id, date, time, label, td, winners] = row;
+        if (lg !== slug) continue;
+        if (!lgFrom || date < lgFrom) lgFrom = date;
+        if (date > lgTo) lgTo = date;
+        if (date < from || date > to || date > now.date) continue;
+        const w = [...(winners || [])];
+        const existing = byId.get(String(id));
+        if (existing) {
+          const ew = existing.winners || [];
+          const pt = parseInt(existing.perteam, 10) || 0;
+          if (w.length && (!ew.length || (ew.length === 1 && (pt > 1 || w.length > 1) && !w.some(n => String(n).toLowerCase() === String(ew[0]).toLowerCase())))) {
+            existing.winners = w;
+            existing.fromReport = true;
+          }
+          if (!existing.td && td) existing.td = td;
+          continue;
+        }
+        if (have.has(date)) continue;
+        const [hh, mm] = String(time || "0:00").split(":").map(Number);
+        const ptn = w.length > 1 ? 2 : 1;
+        const lab = officialize(label || "", official, ptn) || label || "";
+        const saved = { id, date, h: hh || 0, m: mm || 0, td: td || "", game: label || "", boardLabel: lab, perteam: ptn,
+          status: "finished", winners: w, cancelled: false, fromReport: true };
+        cal.push(saved);
+        byId.set(String(id), saved);
+      }
+      for (const t of cal) have.add(t.date);
+      // Inside the saved records' coverage for this league, a day with no tours is a day with no tours,
+      // not a missing tour list.
+      for (let i = missing.length - 1; i >= 0; i--) {
+        const d = missing[i];
+        if (have.has(d) || (lgFrom && d >= lgFrom && d <= lgTo)) missing.splice(i, 1);
+      }
+    }
   }
   cal = cal.filter(t => t.date >= from && t.date <= to)
     .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.h * 60 + a.m) - (b.h * 60 + b.m));
@@ -2838,7 +2880,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const now = etNow();
   const me = await signedInHandle(request, env);
-  const ansKey = `ans/v22/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
+  const ansKey = `ans/v23/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
   const c = caches.default, ak = new Request("https://ask-cache.local/" + encodeURIComponent(ansKey));
   const hit = await c.match(ak);
   if (hit) return json(await hit.json());

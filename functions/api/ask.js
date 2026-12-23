@@ -372,6 +372,15 @@ function clockStatus(t, now) {
   if (mapped === "upcoming") return started ? "in progress" : "upcoming";
   return started ? "in progress" : "upcoming";
 }
+function closedDateSpan(q, now) {
+  const mon = "(?:january|february|march|april|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|may)";
+  const date = "(?:" + mon + "\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:\\s*,?\\s*20\\d{2})?|\\d{1,2}\\/\\d{1,2}(?:\\/\\d{2,4})?|20\\d{2}-\\d{1,2}-\\d{1,2})(?!:\\d)";
+  const m = String(q || "").match(new RegExp("\\b(" + date + ")\\s*(?:to|through|thru|until|till|til|and|[-–—])\\s*(?:the\\s+)?(" + date + "|yesterday)\\b", "i"));
+  if (!m) return null;
+  const a = dayFromQ(m[1], now), b = /^yesterday$/i.test(m[2]) ? addDays(now.date, -1) : dayFromQ(m[2], now);
+  if (!a || !b) return null;
+  return a <= b ? [a, b] : [b, a];
+}
 function boardPeriod(q, now, Q) {
   const [y, mo] = now.date.split("-").map(Number);
   const one = dayFromQ(q, now);
@@ -379,6 +388,14 @@ function boardPeriod(q, now, Q) {
   // is a range ending today. "today"/"present" in that ending must not replace the start date.
   const presentEnd = /\b(?:until|till|through|thru|to|up\s+to|up\s+till)\s+(?:the\s+)?(?:now|today|tonight|present|date)\b|\b(?:onwards?|onward|forward)\b|\bso\s+far\b|\bto\s+date\b|\bstarting\b|\bsince\b|[-–—]\s*(?:now|today|present)\b/i.test(q);
   if (presentEnd) {
+    const start = dayFromQ(String(q).replace(/\b(?:today|tonight|now|present)\b/gi, " "), now);
+    if (start) return [start, now.date];
+  }
+  // Two named days joined by to/through/and/a dash ("nov 1 to nov 30", "between 11/1 and 12/15") are that range.
+  const span = closedDateSpan(q, now);
+  if (span) return span;
+  // "Nov 1 to now" without "from", and "Nov 1 to today".
+  if (/\b(?:to|through|thru|till|until|-)\s*(?:the\s+)?(?:now|today|present)\b/i.test(q)) {
     const start = dayFromQ(String(q).replace(/\b(?:today|tonight|now|present)\b/gi, " "), now);
     if (start) return [start, now.date];
   }
@@ -724,7 +741,31 @@ function tourMatchesClock(t, want) {
   return !!(m && +m[1] === want.h && +m[2] === want.m);
 }
 
-async function leaderboard(q, Q, now, intent, ctx) {  const slug = leagueFor(Q.league);
+// A league named in the question wins over the default league (and over the AI's league field).
+let ASK_Q = "";
+function leagueSlugForQ(q, Q) {
+  const named = leaguesInQ(String(q || "") || ASK_Q);
+  if (named.length === 1) return named[0];
+  if (named.length > 1) return named[0];
+  return leagueFor(Q && Q.league);
+}
+// Questions about the other site's own league are answered by that site's Ask, so both Ask pages
+// give the same answer (each site keeps that league's daily reports and posted winners).
+async function peerLeagueAsk(q, request) {
+  if (request.headers.get("x-ask-peer") === "1") return null;
+  if (/\b(?:all|every|each)\s+(?:of\s+the\s+)?(?:\w+\s+)?leagues\b|\bacross\s+(?:the\s+)?leagues\b|\bany\s+league\b/i.test(q)) return null;
+  if (/\b(?:i|me|my|mine|myself)\b/i.test(q)) return null;
+  const named = leaguesInQ(q);
+  if (named.length !== 1 || named[0] !== "dagreathoudini") return null;
+  try {
+    const r = await fetch("https://dagreathoudini.online/api/ask", { method: "POST",
+      headers: { "content-type": "application/json", "x-ask-peer": "1", "user-agent": UA }, body: JSON.stringify({ q }) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d && typeof d.answer === "string" && d.answer ? d : null;
+  } catch (_) { return null; }
+}
+async function leaderboard(q, Q, now, intent, ctx) {  const slug = leagueSlugForQ(q, Q);
   if (!slug) return { info: `The league "${Q.league}" is not in the list of leagues this page can read.`, final: true };
   const lname = leagueName(slug);
   const [from, to] = boardPeriod(q, now, Q);
@@ -1748,7 +1789,7 @@ async function participants(Q, now, slug, ctx) {
 
 // ---------------- run the query
 async function run(Q, now, ctx) {
-  const slug = leagueFor(Q.league);
+  const slug = leagueSlugForQ((ctx && ctx.q) || ASK_Q, Q);
   if (!slug) return { info: `The league "${Q.league}" is not in the list of leagues this page can read.` };
   const lname = leagueName(slug);
   if (Q.ask === "participants") {
@@ -2533,6 +2574,7 @@ function fixTypos(q) {
 }
 function normalizeQuestion(raw) {
   let q = String(raw || "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ").trim();
+  q = String(q).replace(/\b(at|in|on|for)\s+hw\b/gi, "$1 hardwood").replace(/\bhw\s+(league|tours?)\b/gi, "hardwood $1");
   q = fixTypos(q);
   q = spelledTopN(q);
   q = q
@@ -2782,6 +2824,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!q) return json({ answer: "No question was asked." });
   const rawQ = q;
   q = normalizeQuestion(q);
+  ASK_Q = q;
+  {
+    const peer = await peerLeagueAsk(rawQ, request);
+    if (peer) return json(peer);
+  }
   if (tdAdditionIntent(q)) return json({ answer: "egammeR", query: { ask: "td_addition" } });
   if (hostPlayerIntent(q)) {
     const ctx = { env, url: request.url, debug: !!env.DEBUG, me: await signedInHandle(request, env) };
@@ -2791,7 +2838,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const now = etNow();
   const me = await signedInHandle(request, env);
-  const ansKey = `ans/v21/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
+  const ansKey = `ans/v22/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
   const c = caches.default, ak = new Request("https://ask-cache.local/" + encodeURIComponent(ansKey));
   const hit = await c.match(ak);
   if (hit) return json(await hit.json());

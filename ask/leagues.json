@@ -36,7 +36,8 @@
   },
   "default": "diamondspaders",
   "aliases": {
-    "Looks__": "Lookslikeapickel"
+    "Looks__": "Lookslikeapickel",
+    "bADguY_duh": "Ochwiay"
   },
   "servers": {
     "_help": "tourneysystem host per league (MyLeague Plus leagues use plus2); default cgi6",

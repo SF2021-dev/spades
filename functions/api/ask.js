@@ -375,6 +375,13 @@ function clockStatus(t, now) {
 function boardPeriod(q, now, Q) {
   const [y, mo] = now.date.split("-").map(Number);
   const one = dayFromQ(q, now);
+  // A start date plus wording that means "up to the present" ("from Nov 1 to the present", "since Nov 1")
+  // is a range ending today. "today"/"present" in that ending must not replace the start date.
+  const presentEnd = /\b(?:until|till|through|thru|to|up\s+to|up\s+till)\s+(?:the\s+)?(?:now|today|tonight|present|date)\b|\b(?:onwards?|onward|forward)\b|\bso\s+far\b|\bto\s+date\b|\bstarting\b|\bsince\b|[-–—]\s*(?:now|today|present)\b/i.test(q);
+  if (presentEnd) {
+    const start = dayFromQ(String(q).replace(/\b(?:today|tonight|now|present)\b/gi, " "), now);
+    if (start) return [start, now.date];
+  }
   // A named calendar day (October 17, 10/17, last Tuesday) is that day, not the whole month.
   if (one && !/\b(?:this|last|past)\s+month\b/i.test(q) && !/\bthis week\b|\blast week\b/i.test(q)) return [one, one];
   if (/\bthis month\b/i.test(q)) return monthSpan(y, mo, now.date);
@@ -690,8 +697,34 @@ async function toursForBoard(slug, from, to, now, official, ctx) {
     .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.h * 60 + a.m) - (b.h * 60 + b.m));
   return { tours: cal, missing, reportPlayed };
 }
-async function leaderboard(q, Q, now, intent, ctx) {
-  const slug = leagueFor(Q.league);
+function boardTimeFromQ(q, Q) {
+  const text = String(q || "");
+  let m = text.match(/\b(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/i);
+  let h, mi, ap = "";
+  if (m) { h = +m[1]; mi = +m[2]; ap = m[3] || ""; }
+  else {
+    m = text.match(/\b(\d{3,4})\s*(a\.?m\.?|p\.?m\.?)\b/i);
+    if (m) {
+      const digits = m[1];
+      h = +digits.slice(0, -2); mi = +digits.slice(-2); ap = m[2] || "";
+    } else if (/^\d{1,2}:\d{2}$/.test(String((Q && Q.time) || ""))) {
+      [h, mi] = String(Q.time).split(":").map(Number);
+    } else return null;
+  }
+  if (mi > 59 || h > 23) return null;
+  if (/p/i.test(ap) && h < 12) h += 12;
+  else if (/a/i.test(ap) && h === 12) h = 0;
+  return { h, m: mi };
+}
+function tourMatchesClock(t, want) {
+  if (!want) return true;
+  if (typeof t.h === "number") return t.h === want.h && t.m === want.m;
+  const raw = String(t.time || "");
+  const m = raw.match(/^(\d{1,2}):(\d{2})$/);
+  return !!(m && +m[1] === want.h && +m[2] === want.m);
+}
+
+async function leaderboard(q, Q, now, intent, ctx) {  const slug = leagueFor(Q.league);
   if (!slug) return { info: `The league "${Q.league}" is not in the list of leagues this page can read.`, final: true };
   const lname = leagueName(slug);
   const [from, to] = boardPeriod(q, now, Q);
@@ -705,7 +738,10 @@ async function leaderboard(q, Q, now, intent, ctx) {
   const graph = aliasGraph(cfg);
   const { tours, missing, reportPlayed } = await toursForBoard(slug, from, to, now, official, ctx);
   const period = from === to ? fmtDate(from) : `${fmtDate(from)} to ${fmtDate(to)}`;
-  const gameBit = wantGame ? ` ${wantGame}` : "";
+  // A tour time named in the question ("the most 8:15am CUT tours") limits the board to that time.
+  const wantClock = boardTimeFromQ(q, Q);
+  const timeBit = wantClock ? ` ${fmtTime(wantClock.h, wantClock.m).replace(" ET", "")}` : "";
+  const gameBit = `${timeBit}${wantGame ? ` ${wantGame}` : ""}`;
   const hostKeys = host ? groupOf(host, graph) : null;
   const hostBit = host ? ` hosted by ${displayName(host, graph)}` : "";
   const kept = tours.filter(t => {
@@ -715,6 +751,7 @@ async function leaderboard(q, Q, now, intent, ctx) {
     if ((cfg.hidden || []).map(String).includes(String(t.id))) return false;
     if (wantGame && !labelsMatch(wantGame, lab)) return false;
     if (hostKeys && !hostKeys.has(String(t.td || "").toLowerCase())) return false;
+    if (!tourMatchesClock(t, wantClock)) return false;
     return true;
   });
   const gap = missing.length
@@ -827,6 +864,7 @@ async function gameWinsBoard(q, now, intent, ctx, o) {
     const label = officialize(t.label || "", official, t.perteam) || "UNKNOWN";
     if (wantGame && !labelsMatch(wantGame, label)) continue;
     if (hostKeys && !hostKeys.has(String(t.td || "").toLowerCase())) continue;
+    if (!tourMatchesClock(t, boardTimeFromQ(q, null))) continue;
     if (!tourIsFinished(t)) continue;
     const recs = t.records && typeof t.records === "object" ? Object.entries(t.records) : [];
     if (!recs.length) { noRec++; continue; }
@@ -894,6 +932,7 @@ async function rateBoard(q, now, intent, ctx, o) {
     const label = officialize(t.label || "", official, t.perteam) || "UNKNOWN";
     if (wantGame && !labelsMatch(wantGame, label)) continue;
     if (hostKeys && !hostKeys.has(String(t.td || "").toLowerCase())) continue;
+    if (!tourMatchesClock(t, boardTimeFromQ(q, null))) continue;
     if (!tourIsFinished(t)) continue;
     const add = (name, w, p) => {
       const k = canonKey(name, graph);
@@ -2470,13 +2509,17 @@ function osaDistance(a, b) {
   }
   return d[m][n];
 }
+// Real words that happen to be close to a parser word ("present" is near "percent"). They must never be "corrected".
+const ASK_REAL_WORDS = new Set(("present presents presently presence presentation monthly hours hour placing placings names named near " +
+  "must lower numbers number overlap posted posts recorded recording running starts start status starter statuses tours " +
+  "joined rejoined partnered percentages winners winning played players lose loses losing").split(/\s+/));
 function fixTypos(q) {
   let known = null;
   try { known = knownPlayerIndex().map; } catch (_) { known = new Map(); }
   return String(q || "").replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, w => {
     const lw = w.toLowerCase();
     if (ASK_COMMON_TYPOS[lw] && !known.has(lw)) return ASK_COMMON_TYPOS[lw];
-    if (lw.length < 4 || lw.includes("'") || ASK_VOCAB_SET.has(lw) || known.has(lw)) return w;
+    if (lw.length < 4 || lw.includes("'") || ASK_VOCAB_SET.has(lw) || ASK_REAL_WORDS.has(lw) || known.has(lw)) return w;
     const lim = lw.length >= 7 ? 2 : 1;
     let best = "", bd = 99, tie = false;
     for (const t of ASK_TARGETS) {
@@ -2748,7 +2791,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const now = etNow();
   const me = await signedInHandle(request, env);
-  const ansKey = `ans/v20/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
+  const ansKey = `ans/v21/${now.date}/${now.time.slice(0, 4)}/${(me || "-").toLowerCase()}/${q.toLowerCase().replace(/\s+/g, " ")}`;
   const c = caches.default, ak = new Request("https://ask-cache.local/" + encodeURIComponent(ansKey));
   const hit = await c.match(ak);
   if (hit) return json(await hit.json());

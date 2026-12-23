@@ -285,7 +285,6 @@
     '<button type="button" class="mb-emobtn" id="mb-emobtn" aria-label="Emoji" aria-haspopup="true" aria-expanded="false" title="Emoji">' +
     '<img src="' + EMO_DIR + 'smile.svg?v=' + EMO_V + '" width="48" height="48" alt=""></button>' +
     '<button type="button" class="mb-emobtn" id="mb-colbtn" aria-label="Text color and outline" aria-haspopup="true" aria-expanded="false" title="Text color and outline"><span class="mb-ball"></span></button><label class="mb-emobtn" id="mb-imgbtn" for="mb-imgfile" role="button" tabindex="0" aria-label="Upload a picture" title="Upload a picture"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="#fff8e6" stroke="#5a3d00" stroke-width="1.6"/><circle cx="8" cy="9.5" r="2" fill="#f3bf56" stroke="#5a3d00" stroke-width="1"/><path d="M4 18l5.5-6 4 4 2.5-2.5L20 18z" fill="#2e8b57" stroke="#5a3d00" stroke-width="1"/></svg></label><input type="file" id="mb-imgfile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none" tabindex="-1"></div></div>' +
-    '<input type="text" id="mb-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
     '<div class="mb-status" id="mb-status"></div></form></div>';
 
   var form = document.getElementById("mb-form"), st = document.getElementById("mb-status");
@@ -676,14 +675,14 @@
 
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
-    if (sending || askingName || pinMode) return;
+    if (sending) return;
+    if (askingName || pinMode) { askingName = false; pinMode = ""; showCompose(); }   // no PIN any more: never leave a send stuck
     syncRuns();
     var name = savedName, raw = ta.value, s0 = raw.length - raw.replace(/^\s+/, "").length, e0 = raw.replace(/\s+$/, "").length;
     var msg = e0 > s0 ? serialize(s0, e0) : "";
     if (msg.length > 1000) { st.textContent = "Message is too long with all those colors. Please shorten it."; return; }
-    if (!name) { askName(); return; }
+    if (!name) { st.textContent = "Please sign in to post a message. Your message was NOT posted."; st.dataset.err = "send"; return; }
     if (!stripTags(msg).trim()) { st.textContent = "Type a message, then press Enter."; return; }
-    if (document.getElementById("mb-hp").value) return;   // bot filled the honeypot
     var pin = getPin();
     if (!pin) { sendAfterPin = true; needPin(); return; }
     sending = true; ta.readOnly = true; st.textContent = "Sending…"; st.dataset.err = "";

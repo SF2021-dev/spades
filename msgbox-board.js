@@ -256,10 +256,10 @@
       var d = document.createElement("div");
       d.className = "mb-msg";
       d.innerHTML = '<div class="mb-line"><span class="mb-who"></span><span class="mb-colon">: </span><span class="mb-body"></span></div>';
-      d.querySelector(".mb-who").textContent = m.name;
+      d.querySelector(".mb-who").textContent = oldName(m.name);
       var pm = /^\[img:([A-Za-z0-9_-]{6,40})\]$/.exec(m.message);
       if (pm) {
-        var im = document.createElement("img"); im.className = "mb-pic"; im.alt = "picture from " + m.name; im.loading = "lazy";
+        var im = document.createElement("img"); im.className = "mb-pic"; im.alt = "picture from " + oldName(m.name); im.loading = "lazy";
         im.src = "/api/img/" + pm[1]; im.addEventListener("click", function(){ viewImg(im.src); });
         d.querySelector(".mb-body").appendChild(im);
       } else fillRich(d.querySelector(".mb-body"), m.message);
@@ -298,6 +298,14 @@
   var addrIn = document.getElementById("mb-email"), pinIn = document.getElementById("mb-pin"), pinHint = document.getElementById("mb-pinhint");
   var sending = false, askingName = false;
   var pinMode = "", firstPin = "", sendAfterPin = false;   // pinMode: "" | "check" (looking up) | "new" | "confirm" | "email" | "enter"
+  // Names (Dec 23, 2026, Dennis): messages posted from now on use the player's current Diamond Spaders username.
+  // Site login name -> current Diamond Spaders username (leagues.json aliases: bADguY_duh = Ochwiay; BadGuy is his other login).
+  var CURRENT_DS = {"ochwiay": "bADguY_duh", "badguy": "bADguY_duh", "badguy_duh": "bADguY_duh", "fetch": "Fetch_it_up"};
+  function currentName(n){ n = String(n || "").trim(); return CURRENT_DS[n.toLowerCase()] || n; }
+  // Earlier messages keep the name they were posted with, except old board name "Fetch" -> Diamond Spaders username Fetch_it_up.
+  // Old messages signed "Ochwiay" stay "Ochwiay" (Dennis: "keep ochwiay pls").
+  var OLD_DS = {"fetch": "Fetch_it_up"};
+  function oldName(n){ n = String(n || "").trim(); return OLD_DS[n.toLowerCase()] || n; }
   var msgs = merge(localList());
   render(msgs);
   var savedName = ""; try { savedName = (localStorage.getItem("ds-mb-name") || "").trim().slice(0, 40); } catch(e){}
@@ -355,7 +363,7 @@
     var remEl = document.getElementById("mb-rem");
     if (remEl) remEl.style.display = (pinning && pinMode !== "check") ? "" : "none";
     if (pinning) {
-      who.textContent = savedName + ":";
+      who.textContent = currentName(savedName) + ":";
       pinHint.textContent = {check: "checking PIN…", "new": "create a 3-digit PIN (000-999), then press Enter",
         confirm: "type the same PIN again to confirm", email: "email needed only for initial login-- to discourage duplicate accounts",
         enter: "enter your 3-digit PIN, then press Enter"}[pinMode];
@@ -365,7 +373,7 @@
       who.textContent = "Your name:";
       ta.placeholder = "type your name or username, then press Enter"; ta.maxLength = 40;
     } else if (savedName) {
-      who.textContent = savedName + ":";
+      who.textContent = currentName(savedName) + ":";
       ta.placeholder = hintSeen() ? "" : HINT; ta.maxLength = 1000;
     } else {
       who.textContent = ""; if (colon) colon.textContent = "";
@@ -678,7 +686,7 @@
     if (sending) return;
     if (askingName || pinMode) { askingName = false; pinMode = ""; showCompose(); }   // no PIN any more: never leave a send stuck
     syncRuns();
-    var name = savedName, raw = ta.value, s0 = raw.length - raw.replace(/^\s+/, "").length, e0 = raw.replace(/\s+$/, "").length;
+    var name = currentName(savedName), raw = ta.value, s0 = raw.length - raw.replace(/^\s+/, "").length, e0 = raw.replace(/\s+$/, "").length;
     var msg = e0 > s0 ? serialize(s0, e0) : "";
     if (msg.length > 1000) { st.textContent = "Message is too long with all those colors. Please shorten it."; return; }
     if (!name) { st.textContent = "Please sign in to post a message. Your message was NOT posted."; st.dataset.err = "send"; return; }
@@ -756,7 +764,7 @@
       var pin0 = getPin();
       if (!savedName || !pin0) { gate(function(){}); return; }
       imgBusy = true; st.dataset.err = ""; st.textContent = "Posting GIF…";
-      var e0 = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), name: savedName, message: "", imageUrl: gifUrl, pin: pin0 === "*" ? "" : pin0};
+      var e0 = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), name: currentName(savedName), message: "", imageUrl: gifUrl, pin: pin0 === "*" ? "" : pin0};
       postShared(e0).then(function(list){
         msgs = merge(list); saveLocal(msgs); render(msgs); st.textContent = "";
         var el = document.getElementById("mb-msgs"); el.scrollTop = el.scrollHeight;
@@ -775,12 +783,12 @@
     if (isGif && file.size > 1536 * 1024) { st.textContent = "GIFs must be under 1.5 MB (this one is " + (file.size / 1048576).toFixed(1) + " MB). Your picture was NOT posted."; st.dataset.err = "send"; return; }
     imgBusy = true; st.dataset.err = ""; st.textContent = "Uploading picture…";
     (isGif ? gifData(file) : shrink(file)).then(function(data){
-      var entry = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), name: savedName, message: "", image: data, pin: pin === "*" ? "" : pin};
+      var entry = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), name: currentName(savedName), message: "", image: data, pin: pin === "*" ? "" : pin};
       return postShared(entry).then(function(list){
         msgs = merge(list); saveLocal(msgs); render(msgs); st.textContent = "";
         var el = document.getElementById("mb-msgs"); el.scrollTop = el.scrollHeight;
         fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-          body: JSON.stringify({name: savedName, message: "(posted a picture)", _subject: "Diamond Spaders picture from " + savedName,
+          body: JSON.stringify({name: currentName(savedName), message: "(posted a picture)", _subject: "Diamond Spaders picture from " + currentName(savedName),
                                 _template: "table", _captcha: "false", _honey: ""})}).catch(function(){});
       });
     }).catch(function(e){

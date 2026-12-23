@@ -92,6 +92,9 @@ export const onRequestPost = wrap(async ({ request, env }) => {
     try { loginUser = await currentUser(request, env); } catch {}
     if (!loginUser || !loginUser.username) throw new HttpError(401, "Please sign in to post a message.");
     m.name = String(loginUser.username).trim().slice(0, MAX_NAME);
+    // Dec 23, 2026, Dennis: new board messages use the player's current Diamond Spaders username (Ochwiay/BadGuy -> bADguY_duh).
+    const CURRENT_DS = { ochwiay: "bADguY_duh", badguy: "bADguY_duh", badguy_duh: "bADguY_duh", fetch: "Fetch_it_up" };
+    m.name = CURRENT_DS[m.name.toLowerCase()] || m.name;
   }
   // PIN sent with the message, or (no PIN) this browser's 30-day remember-me cookie for the same name
   if (boardLogin) { /* posted as the logged-in user above */ }

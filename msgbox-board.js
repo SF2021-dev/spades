@@ -116,7 +116,7 @@
     "@font-face{font-family:'DS Coustard';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/coustard-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}" +
     "@font-face{font-family:'DS Coustard';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/coustard-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}" +
     "#ds-msgbox .mb-card{background:#000;border:1px solid #f3bf56;border-radius:10px;padding:10px 12px;box-sizing:border-box;" +
-      "display:flex;flex-direction:column;height:auto}" +   // box grows with its messages; entry box sits right under the last message (Dec 23)
+      "display:flex;flex-direction:column;height:auto;min-height:100vh;min-height:100dvh}" +   // full page tall (Dec 23); grows further with many messages; entry box sits right under the last message, blank area below it
     "#ds-msgbox .mb-title{flex:none}" +
     "#ds-msgbox #mb-form{flex:1;min-height:0;display:flex;flex-direction:column}" +
     "#ds-msgbox .mb-title{color:#f3bf56;font-size:36px;font-weight:700;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:10px}" +
@@ -226,7 +226,7 @@
   }
   function postShared(entry){
     return fetch(API, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({id: entry.id, name: entry.name, message: entry.message, pin: entry.pin, image: entry.image || undefined, imageUrl: entry.imageUrl || undefined, cv: 57})})
+      body: JSON.stringify({id: entry.id, name: entry.name, message: entry.message, board: "login", image: entry.image || undefined, imageUrl: entry.imageUrl || undefined, cv: 57})})
       .then(function(r){
         return r.json().catch(function(){ return {}; }).then(function(d){
           if (!r.ok || !d.ok) { var e = new Error(d.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
@@ -275,7 +275,7 @@
     '<form id="mb-form" autocomplete="off"><div class="mb-wrap">' +
     '<div class="mb-msgs" id="mb-msgs"></div>' +
     '<div class="mb-compose" id="mb-compose">' +
-    '<span class="mb-who" id="mb-who" title="Click to change your name"></span>' +
+    '<span class="mb-who" id="mb-who" title="Your login name"></span>' +
     '<span class="mb-tawrap"><div class="mb-mirror" id="mb-mirror" aria-hidden="true"></div><textarea id="mb-text" rows="1" maxlength="1000" aria-label="Message"></textarea></span>' +
     '<input type="password" id="mb-pin" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="3-digit PIN" style="display:none">' +
     '<input type="email" id="mb-email" maxlength="254" autocomplete="email" aria-label="Your email address" placeholder="you@example.com" style="display:none">' +
@@ -302,6 +302,11 @@
   var msgs = merge(localList());
   render(msgs);
   var savedName = ""; try { savedName = (localStorage.getItem("ds-mb-name") || "").trim().slice(0, 40); } catch(e){}
+  var loginChecked = false;
+  fetch("/api/auth/me", {cache: "no-store", credentials: "same-origin"}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+    var u = d && d.user && d.user.username ? String(d.user.username).trim().slice(0, 40) : "";
+    if (u) savedName = u;
+  }).catch(function(){}).then(function(){ loginChecked = true; askingName = false; pinMode = ""; showCompose(); });
 
   var HINTKEY = "ds-mb-hint-seen", HINT = "type here (enter to send)";
   function hintSeen(){ try { return localStorage.getItem(HINTKEY) === "1"; } catch(e){ return false; } }
@@ -326,7 +331,8 @@
   var REMKEY = "ds-mb-remember";
   function remembered(){ try { var r = JSON.parse(localStorage.getItem(REMKEY) || "null"); return !!(r && r.name === savedName && r.exp > Date.now()); } catch(e){ return false; } }
   function setRemember(exp){ try { if (exp) localStorage.setItem(REMKEY, JSON.stringify({name: savedName, exp: exp})); else localStorage.removeItem(REMKEY); } catch(e){} }
-  function getPin(){ if (remembered()) return "*"; return sessionPin(); }
+  // No PIN any more (2026-12-23, Dennis): a logged-in site user posts under their login name; the server checks the login session.
+  function getPin(){ return savedName ? "*" : ""; }
   function sessionPin(){ var d = readPin(); if (!d || d.name !== savedName || !/^\d{3}$/.test(d.pin)) return ""; try { sessionStorage.setItem(PINKEY, JSON.stringify(d)); } catch(e){} return d.pin; }
   function savePin(p){
     var v = JSON.stringify({name: savedName, pin: p});
@@ -369,10 +375,12 @@
     grow();
   }
   function askName(){
+    return;   // name comes from the site login
     pinMode = ""; askingName = true; ta.dataset.draft = ta.value; ta.value = savedName; showCompose(); ta.focus(); ta.select();
   }
   // Make sure this tab has a verified PIN for savedName; if not, switch the compose line to PIN entry.
   function needPin(){
+    return false;   // no PIN
     if (!savedName || askingName || pinMode || getPin()) return false;
     pinMode = "check"; showCompose(); st.textContent = "";
     var forName = savedName;

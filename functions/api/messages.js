@@ -10,7 +10,7 @@
 // Delete an image: also DELETE FROM msg_images WHERE id='...'
 // Delete a message: wr d1 execute diamondspaders-auth --remote --command "DELETE FROM messages WHERE id='...'"
 import { imageInserts, putImageKV } from "../_shared/msgimg.js";
-import { wrap, json, readJson, HttpError } from "../_shared/auth.js";
+import { wrap, json, readJson, HttpError, currentUser } from "../_shared/auth.js";
 import { checkPin, pinRow, tokenName } from "../_shared/pins.js";
 
 const SHOW = 200, MAX_NAME = 40, MAX_MSG = 1000;
@@ -85,8 +85,17 @@ export const onRequestPost = wrap(async ({ request, env }) => {
   if (b && b.website) throw new HttpError(400, "Rejected");          // honeypot
   const now = Date.now();
   const m = clean(b, now);
+  // Main-page message board (board:"login"): no PIN; a logged-in site user posts under their own login name.
+  const boardLogin = !!(b && b.board === "login");
+  let loginUser = null;
+  if (boardLogin) {
+    try { loginUser = await currentUser(request, env); } catch {}
+    if (!loginUser || !loginUser.username) throw new HttpError(401, "Please sign in to post a message.");
+    m.name = String(loginUser.username).trim().slice(0, MAX_NAME);
+  }
   // PIN sent with the message, or (no PIN) this browser's 30-day remember-me cookie for the same name
-  if (/^\d{3}$/.test(String(b.pin ?? ""))) m.name = await checkPin(env, m.name, b.pin);   // canonical spelling
+  if (boardLogin) { /* posted as the logged-in user above */ }
+  else if (/^\d{3}$/.test(String(b.pin ?? ""))) m.name = await checkPin(env, m.name, b.pin);   // canonical spelling
   else {
     const tn = await tokenName(env, request);
     if (tn && tn.toLowerCase() === m.name.toLowerCase()) m.name = tn;

@@ -188,14 +188,15 @@
     cleanup();
   }
 
-  function blobToIcon(blob) {
+  // cover = true: fill the 128x128 square (scale up, center-crop the overflow) instead of fitting the whole image inside.
+  function blobToIcon(blob, cover) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () {
         var c = document.createElement("canvas");
         c.width = 128; c.height = 128;
         var ctx = c.getContext("2d");
-        var scale = Math.min(128 / img.width, 128 / img.height);
+        var scale = cover ? Math.max(128 / img.width, 128 / img.height) : Math.min(128 / img.width, 128 / img.height);
         var w = img.width * scale, h = img.height * scale;
         ctx.clearRect(0, 0, 128, 128);
         ctx.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);
@@ -244,9 +245,9 @@
           linkUrl = link;
         }
         extracting = true;
-        note.textContent = "Getting the icon from " + new URL(link).hostname.replace(/^www\./, "") + "\u2026";
+        note.textContent = "Taking screenshot of " + new URL(link).hostname.replace(/^www\./, "") + "\u2026";
         var ctl = typeof AbortController === "function" ? new AbortController() : null;
-        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 45000) : null;
         fetch("/api/extract-icon?url=" + encodeURIComponent(link), { credentials: "same-origin", signal: ctl ? ctl.signal : undefined })
           .then(function (r) {
             if (r.status === 401 || r.status === 403 || (r.redirected && /\/register/.test(r.url))) throw new Error("login");
@@ -255,12 +256,12 @@
           })
           .then(function (blob) {
             if (!/^image\//.test(blob.type || "")) throw new Error("bad");
-            return blobToIcon(blob);
+            return blobToIcon(blob, true);
           })
           .then(function (dataUrl) { extracting = false; finish(dataUrl); })
           .catch(function (err) {
             extracting = false;
-            note.textContent = (err && err.message === "login") ? "Please log in first, then try again." : "Could not get an icon from that link. Pick another option.";
+            note.textContent = (err && err.message === "login") ? "Please log in first, then try again." : "Could not take a screenshot of that link. Pick another option.";
           })
           .then(function () { if (timer) clearTimeout(timer); });
       }

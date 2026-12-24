@@ -206,11 +206,11 @@
     });
   }
 
-  function chooseImage() {
+  function chooseImage(linkUrl) {
     return new Promise(function (resolve) {
       var box = document.createElement("div");
       box.className = "icon-pick";
-      box.innerHTML = '<div class="box"><p>Icon image</p><button type="button" data-a="up">upload image</button><button type="button" data-a="paste">paste image</button><button type="button" data-a="url">Image URL</button><div data-urlrow style="display:none;"><input data-url type="url" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #fbe646;background:#000;color:#fff;"><button type="button" data-a="useurl">use this image</button></div><p data-note style="font-weight:500;font-size:13px;min-height:1.2em;"></p><button type="button" class="cancel" data-a="cancel">cancel</button></div>';
+      box.innerHTML = '<div class="box"><p>Icon image</p><button type="button" data-a="up">upload image</button><button type="button" data-a="paste">paste image</button><button type="button" data-a="url">Image URL</button><button type="button" data-a="extract">Extract from link</button><div data-urlrow style="display:none;"><input data-url type="url" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #fbe646;background:#000;color:#fff;"><button type="button" data-a="useurl">use this image</button></div><p data-note style="font-weight:500;font-size:13px;min-height:1.2em;"></p><button type="button" class="cancel" data-a="cancel">cancel</button></div>';
       document.body.appendChild(box);
       modal = box;
       var note = box.querySelector("[data-note]");
@@ -231,6 +231,38 @@
           probe.onerror = function () { note.textContent = "Could not load that image."; };
           probe.src = raw;
         });
+      }
+      var extracting = false;
+      function extractFromLink() {
+        if (extracting) return;
+        var link = validUrl(linkUrl);
+        if (!link) {
+          var entered = prompt("Enter the link URL first:", "https://");
+          if (entered == null) return;
+          link = validUrl(entered);
+          if (!link) { note.textContent = "Enter the link URL first (like https://example.com)."; return; }
+          linkUrl = link;
+        }
+        extracting = true;
+        note.textContent = "Getting the icon from " + new URL(link).hostname.replace(/^www\./, "") + "\u2026";
+        var ctl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+        fetch("/api/extract-icon?url=" + encodeURIComponent(link), { credentials: "same-origin", signal: ctl ? ctl.signal : undefined })
+          .then(function (r) {
+            if (r.status === 401 || r.status === 403 || (r.redirected && /\/register/.test(r.url))) throw new Error("login");
+            if (!r.ok) throw new Error("bad");
+            return r.blob();
+          })
+          .then(function (blob) {
+            if (!/^image\//.test(blob.type || "")) throw new Error("bad");
+            return blobToIcon(blob);
+          })
+          .then(function (dataUrl) { extracting = false; finish(dataUrl); })
+          .catch(function (err) {
+            extracting = false;
+            note.textContent = (err && err.message === "login") ? "Please log in first, then try again." : "Could not get an icon from that link. Pick another option.";
+          })
+          .then(function () { if (timer) clearTimeout(timer); });
       }
       function onPaste(e) {
         var items = (e.clipboardData && e.clipboardData.items) || [];
@@ -254,6 +286,7 @@
         else if (act === "paste") { note.textContent = "Press Ctrl+V."; }
         else if (act === "url") { urlRow.style.display = "block"; urlInput.focus(); }
         else if (act === "useurl") useImageUrl(urlInput.value);
+        else if (act === "extract") extractFromLink();
       });
       pasteOn = finish;
     });
@@ -290,7 +323,7 @@
   function editIcon(icon) {
     var url = askUrl(icon.getAttribute("href") || "https://");
     if (!url) return;
-    chooseImage().then(function (dataUrl) {
+    chooseImage(url).then(function (dataUrl) {
       if (!dataUrl) return;
       icon.setAttribute("href", url);
       var img = icon.querySelector("img");
@@ -508,7 +541,7 @@
     add.addEventListener("click", function () {
       var url = askUrl("https://");
       if (!url) return;
-      chooseImage().then(function (dataUrl) {
+      chooseImage(url).then(function (dataUrl) {
         if (!dataUrl) return;
         var name = "";
         try { name = new URL(url).hostname.replace(/^www\./, ""); } catch (e) {}

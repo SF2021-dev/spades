@@ -298,9 +298,9 @@
   var addrIn = document.getElementById("mb-email"), pinIn = document.getElementById("mb-pin"), pinHint = document.getElementById("mb-pinhint");
   var sending = false, askingName = false;
   var pinMode = "", firstPin = "", sendAfterPin = false;   // pinMode: "" | "check" (looking up) | "new" | "confirm" | "email" | "enter"
-  // Names (Dec 23, 2026, Dennis): messages posted from now on use the player's current Diamond Spaders username.
-  // Site login name -> current Diamond Spaders username (leagues.json aliases: bADguY_duh = Ochwiay; BadGuy is his other login).
-  var CURRENT_DS = {"ochwiay": "bADguY_duh", "badguy": "bADguY_duh", "badguy_duh": "bADguY_duh", "fetch": "Fetch_it_up"};
+  // Names: messages posted from now on use the name Dennis wants shown.
+  // Dec 24, 2026, Dennis: "im now using Ochwiay name again-- on the message board as well" (Ochwiay/BadGuy/bADguY_duh login -> Ochwiay).
+  var CURRENT_DS = {"ochwiay": "Ochwiay", "badguy": "Ochwiay", "badguy_duh": "Ochwiay", "fetch": "Fetch_it_up"};
   function currentName(n){ n = String(n || "").trim(); return CURRENT_DS[n.toLowerCase()] || n; }
   // Earlier messages keep the name they were posted with, except old board name "Fetch" -> Diamond Spaders username Fetch_it_up.
   // Old messages signed "Ochwiay" stay "Ochwiay" (Dennis: "keep ochwiay pls").

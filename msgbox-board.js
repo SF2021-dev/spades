@@ -207,14 +207,8 @@
     for (var i = 0; i < arguments.length; i++) (arguments[i] || []).forEach(function(m){
       m = clean(m); if (m && !seen[m.id]) { seen[m.id] = 1; out.push(m); }
     });
-    // drop exact name+message dupes (keep earliest)
-    var byKey = {}, uniq = [];
-    out.sort(function(a, b){ return a.t - b.t; }).forEach(function(m){
-      var k = m.name + "\0" + m.message;
-      if (byKey[k]) return;
-      byKey[k] = 1; uniq.push(m);
-    });
-    return uniq;
+    // Dedupe by id only: the same person sending the same text again is a new message (new id) and must be shown.
+    return out.sort(function(a, b){ return a.t - b.t; });
   }
   function parseList(txt){
     try { var d = JSON.parse(txt); return Array.isArray(d) ? d : (d && Array.isArray(d.messages) ? d.messages : []); }
@@ -224,15 +218,25 @@
     return fetch(API + "?t=" + Date.now(), {cache: "no-store"})
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(parseList);
   }
+  // Give up after 20 s so a hung request can never leave the compose line stuck on "Sending…".
+  function withTimeout(promise, ms){
+    return new Promise(function(res, rej){
+      var done = false, t = setTimeout(function(){ if (!done) { done = true; rej(new Error("timed out")); } }, ms);
+      promise.then(function(v){ if (!done) { done = true; clearTimeout(t); res(v); } }, function(e){ if (!done) { done = true; clearTimeout(t); rej(e); } });
+    });
+  }
   function postShared(entry){
-    return fetch(API, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({id: entry.id, name: entry.name, message: entry.message, board: "login", image: entry.image || undefined, imageUrl: entry.imageUrl || undefined, cv: 57})})
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var opts = {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({id: entry.id, name: entry.name, message: entry.message, board: "login", image: entry.image || undefined, imageUrl: entry.imageUrl || undefined, cv: 57})};
+    if (ctrl) opts.signal = ctrl.signal;
+    return withTimeout(fetch(API, opts)
       .then(function(r){
         return r.json().catch(function(){ return {}; }).then(function(d){
           if (!r.ok || !d.ok) { var e = new Error(d.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
           return parseList(JSON.stringify(d));
         });
-      });
+      }), 20000).catch(function(e){ if (ctrl && e && e.message === "timed out") { try { ctrl.abort(); } catch(x){} } throw e; });
   }
   function getArchive(){
     return fetch(ARCHIVE + "?t=" + Date.now(), {cache: "no-store"})
@@ -272,13 +276,13 @@
   box.innerHTML =
     '<div class="mb-card">' +
     '<div class="mb-title"><span>Messages</span><a href="#" class="mb-top" id="mb-top">top of page</a><a href="https://www.myleague.com/diamondspaders/" class="mb-home" target="_blank" rel="noopener">Diamond Spaders Home</a></div>' +
-    '<form id="mb-form" autocomplete="off"><div class="mb-wrap">' +
+    '<form id="mb-form" autocomplete="off" novalidate><div class="mb-wrap">' +
     '<div class="mb-msgs" id="mb-msgs"></div>' +
     '<div class="mb-compose" id="mb-compose">' +
     '<span class="mb-who" id="mb-who" title="Your login name"></span>' +
     '<span class="mb-tawrap"><div class="mb-mirror" id="mb-mirror" aria-hidden="true"></div><textarea id="mb-text" rows="1" maxlength="1000" aria-label="Message"></textarea></span>' +
-    '<input type="password" id="mb-pin" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="3-digit PIN" style="display:none">' +
-    '<input type="email" id="mb-email" maxlength="254" autocomplete="email" aria-label="Your email address" placeholder="you@example.com" style="display:none">' +
+    '<input type="text" id="mb-pin" disabled inputmode="numeric" maxlength="3" autocomplete="off" aria-label="3-digit PIN" style="display:none">' +
+    '<input type="text" id="mb-email" disabled maxlength="254" autocomplete="off" aria-label="Your email address" placeholder="you@example.com" style="display:none">' +
     '<span class="mb-pinhint" id="mb-pinhint" style="display:none"></span>' +
     '<label class="mb-rem" id="mb-rem" style="display:none" title="Stay signed in on this browser for 30 days"><input type="checkbox" id="mb-remcb"> remember me</label></div>' +
     '<div class="mb-tools" id="mb-tools">' +
@@ -405,7 +409,7 @@
   function pinDone(p, d){
     if (d && d.remembered) { savePin(""); setRemember(d.expires || Date.now() + 30 * 86400000); }   // no plaintext PIN kept
     else savePin(p); pinMode = ""; firstPin = ""; pinIn.value = ""; addrIn.value = ""; showCompose(); ta.focus();
-    if (sendAfterPin && ta.value.trim()) { sendAfterPin = false; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", {cancelable: true})); }
+    if (sendAfterPin && ta.value.trim()) { sendAfterPin = false; doSend(); }
     sendAfterPin = false;
     runAfterPin();
   }
@@ -472,10 +476,12 @@
   ta.addEventListener("focus", function(){ if (!askingName && !pinMode) { try { localStorage.setItem(HINTKEY, "1"); } catch(e){} }   // seen once: keep it this visit, gone next time
     if (!savedName && !askingName) askName(); else needPin(); });
   ta.addEventListener("input", function(){ syncRuns(); grow(); if (!askingName && !pinMode && ta.value) markHint(); });
-  ta.addEventListener("keydown", function(ev){
-    if (ev.key === "Escape" && askingName && savedName) { askingName = false; ta.value = ta.dataset.draft || ""; showCompose(); return; }
-    if (ev.key !== "Enter" || ev.shiftKey || ev.isComposing) return;
-    ev.preventDefault();
+  // Enter sends. Called directly (not via form.requestSubmit) so no form validation can silently swallow the send.
+  // Accepts main Enter and Numpad Enter; Shift+Enter makes a new line.
+  var shiftDown = false, shiftEnter = false, lastEnterAt = 0;
+  function isEnter(ev){ return ev.key === "Enter" || ev.code === "Enter" || ev.code === "NumpadEnter" || ev.keyCode === 13 || ev.which === 13; }
+  function enterAction(){
+    lastEnterAt = Date.now();
     if (askingName) {
       var n = ta.value.replace(/\s+/g, " ").trim().slice(0, 40);
       if (!n) { st.textContent = "Please type your name or username first."; return; }
@@ -485,7 +491,27 @@
       if (!needPin()) { ta.focus(); runAfterPin(); }
       return;
     }
-    form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", {cancelable: true}));
+    doSend();
+  }
+  ta.addEventListener("keydown", function(ev){
+    if (ev.key === "Shift") shiftDown = true;
+    if (isEnter(ev)) shiftEnter = !!ev.shiftKey;   // beforeinput has no shiftKey; remember it from this Enter's keydown
+    if (ev.key === "Escape" && askingName && savedName) { askingName = false; ta.value = ta.dataset.draft || ""; showCompose(); return; }
+    if (!isEnter(ev) || ev.shiftKey || ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault();
+    enterAction();
+  });
+  ta.addEventListener("keyup", function(ev){ if (ev.key === "Shift") shiftDown = false; });
+  ta.addEventListener("blur", function(){ shiftDown = false; });
+  // Fallback for browsers/extensions that deliver Enter as a line-break input instead of a keydown.
+  // Guarded so the same Enter never sends twice (keydown already handled it).
+  ta.addEventListener("beforeinput", function(ev){
+    if (ev.inputType !== "insertLineBreak" && ev.inputType !== "insertParagraph") return;
+    var shifted = ev.shiftKey || shiftDown || shiftEnter; shiftEnter = false;
+    if (shifted || ev.isComposing) return;
+    ev.preventDefault();
+    if (Date.now() - lastEnterAt < 700) return;
+    enterAction();
   });
 
   document.getElementById("mb-tools").addEventListener("mousedown", function(ev){ ev.preventDefault(); });
@@ -681,9 +707,9 @@
   refresh();
   setInterval(function(){ if (!document.hidden) refresh(); }, 30000);
 
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    if (sending) return;
+  form.addEventListener("submit", function(ev){ ev.preventDefault(); doSend(); });
+  function doSend(){
+    if (sending) { st.textContent = "Still sending the previous message…"; return; }
     if (askingName || pinMode) { askingName = false; pinMode = ""; showCompose(); }   // no PIN any more: never leave a send stuck
     syncRuns();
     var name = currentName(savedName), raw = ta.value, s0 = raw.length - raw.replace(/^\s+/, "").length, e0 = raw.replace(/\s+$/, "").length;
@@ -711,10 +737,10 @@
         needPin(); st.textContent = (e.message || "Please enter your PIN.") + " Your message was NOT posted yet.";
         return;
       }
-      st.textContent = "Sorry, your message was NOT posted (" + (e && e.message || "network error") + "). Please try again.";
+      st.textContent = "Sorry, your message was NOT posted (" + (e && e.message || "network error") + "). Your text is still in the box; please press Enter to try again.";
       st.dataset.err = "send";
     }).finally(function(){ sending = false; ta.readOnly = false; });
-  });
+  }
 
   // ---- pictures: file picker / paste -> resize + compress in the browser -> POST as its own message ----
   var imgBusy = false;

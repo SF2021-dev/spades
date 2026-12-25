@@ -32,6 +32,20 @@
     #ds-upcoming .ds-up-day { padding:10px 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:800; letter-spacing:0.08em; color:#120c08; text-transform:uppercase; }
     #ds-upcoming .ds-up-day:first-child { padding-top:0; }
     #ds-upcoming .ds-up-empty { padding:14px 12px; font-family:Arial,Helvetica,sans-serif; font-size:20px; font-weight:800; color:#111; background:#ff2ad4; }
+    #ds-nextday { border-top:3px solid #fbe646; background:#0a0a0a; padding:0; margin-top:14px; }
+    #ds-nextday .ds-nd-title { padding:12px 10px 8px; font-size:15px; font-weight:800; letter-spacing:0.14em; color:#fbe646; }
+    #ds-nextday .ds-nd-list { display:flex; flex-direction:column; gap:8px; background:#ff2ad4; padding:14px 12px; }
+    #ds-nextday .ds-nd-day { padding:0 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:800; letter-spacing:0.08em; color:#120c08; text-transform:uppercase; }
+    #ds-nextday .ds-nd-empty { padding:4px 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:18px; font-weight:700; color:#120c08; }
+    #ds-nextday .ds-tour-item { white-space:normal; }
+    #ds-nextday .ds-nd-main { flex:1 1 0; min-width:0; line-height:28px; }
+    #ds-nextday .ds-nd-main .ds-tour-text { display:inline; margin-right:10px; }
+    #ds-nextday .ds-nd-main > span { display:inline-flex !important; vertical-align:middle; margin-left:0 !important; }
+    @media (max-width:560px) { #ds-nextday .ds-tour-text { font-size:17px; } #ds-nextday .ds-join { font-size:16px; padding:5px 10px; } }
+    #ds-nextday .ds-tour-text { white-space:normal; overflow-wrap:break-word; min-width:0; }
+    #ds-nextday.tight .ds-tour-text { font-size:17px; }
+    #ds-nextday.tight2 .ds-tour-text { font-size:15px; }
+    #ds-nextday.tight2 .ds-join { font-size:15px; padding:5px 9px; }
   </style>
 <script>
 (function () {
@@ -107,6 +121,7 @@
 </div>
 <div id="ds-rank-head" style="padding:16px 10px 6px;font-size:15px;font-weight:800;letter-spacing:0.14em;color:#fbe646;">TOP RANKED</div>
 <div id="ds-rank" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;"></div>
+<div id="ds-nextday"></div>
 </div>
 <script src="/chatnotify.js?v=2" defer></script>
 <script src="/live.js?v=6" defer></script>
@@ -279,6 +294,61 @@
     }
     if (box.getAttribute("data-h") !== html) { box.setAttribute("data-h", html); box.innerHTML = html; }
   }
+  // NEXT DAY'S TOURS (user 2026-12-24): tomorrow's tours (ET) just above the message board.
+  // Source: the UPCOMING array (rewritten by update_winners.py on every run), replaced by the live /api/live list
+  // (today + tomorrow) whenever that fetch succeeds, so newly posted tours show up within a couple of minutes.
+  var ND_LIVE = null, ND_LIVE_DAY = "";
+  function nextDayKey(now) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12, 0, 0);
+    return etDate(d);
+  }
+  function nextDayTours(now) {
+    var key = nextDayKey(now), src = (ND_LIVE && ND_LIVE_DAY === key) ? ND_LIVE : UPCOMING;
+    var seen = {}, out = [];
+    for (var i = 0; i < src.length; i++) {
+      var t = src[i];
+      if (!t || String(t.dt || "") !== key) continue;
+      var k = t.h + "|" + t.m + "|" + String(t.td || "").toLowerCase();
+      if (seen[k]) continue;   // rule (user 2026-11-15): never list a tour twice
+      seen[k] = 1;
+      out.push(t);
+    }
+    out.sort(function (a, b) { return (a.h - b.h) || (a.m - b.m); });
+    return out;
+  }
+  function fitNextDay(box) {
+    box.classList.remove("tight", "tight2");
+    var items = box.querySelectorAll(".ds-tour-item"), over = false;
+    for (var i = 0; i < items.length; i++) if (items[i].scrollWidth > items[i].clientWidth + 1) over = true;
+    if (!over) return;
+    box.classList.add("tight");
+    over = false;
+    for (i = 0; i < items.length; i++) if (items[i].scrollWidth > items[i].clientWidth + 1) over = true;
+    if (over) box.classList.add("tight2");
+  }
+  function drawNextDay() {
+    var box = document.getElementById("ds-nextday");
+    if (!box) return;
+    var now = etNow(), key = nextDayKey(now), list = nextDayTours(now);
+    var html = '<div class="ds-nd-title">NEXT DAY&rsquo;S TOURS</div><div class="ds-nd-list">';
+    html += '<div class="ds-nd-day">' + escTxt(fmtUpDay(key)) + '</div>';
+    if (!list.length) {
+      html += '<div class="ds-nd-empty">No tours posted yet.</div>';
+    } else {
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i];
+        html += '<div class="ds-tour-item">';
+        html += '<a class="ds-join" href="' + escTxt(t.url) + '" target="_blank">JOIN</a>';
+        html += '<div class="ds-nd-main"><div class="ds-tour-text">' + amp(t.h, t.m) + '</div>';
+        html += '<div class="ds-tour-text"><a href="' + escTxt(t.url) + '" target="_blank">' + escTxt(t.game) + " w/ " + escTxt(t.td) + "</a></div>";
+        html += '<span style="margin-left:-6px;display:flex;">' + (t.ava ? '<img class="ds-td" src="' + escTxt(t.ava) + '" alt="" onerror="this.onerror=null;this.outerHTML=\'' + SPADE_TD.replace(/'/g,"\\'").replace(/"/g,"&quot;") + '\'">' : SPADE_TD) + '</span></div>';
+        html += "</div>";
+      }
+    }
+    html += '</div>';
+    if (box.getAttribute("data-h") !== html) { box.setAttribute("data-h", html); box.innerHTML = html; fitNextDay(box); }
+  }
+  window.addEventListener("resize", function () { var b = document.getElementById("ds-nextday"); if (b) fitNextDay(b); });
   function drawTours() {
     var now = etNow();
     var box = document.getElementById("ds-tours");
@@ -355,6 +425,7 @@
     }
     drawTours();
     drawUpcoming();
+    drawNextDay();
   }
   tick();
   setInterval(tick, 1000);
@@ -414,6 +485,8 @@
       if (!d || !d.ok || !Array.isArray(d.tours)) return;
       var list = mergeTodayTours(d.tours, d);
       if (JSON.stringify(list) !== JSON.stringify(TOURS)) window.dsSetTours(list);
+      ND_LIVE = d.tours; ND_LIVE_DAY = nextDayKey(etNow());
+      drawNextDay();
     }).catch(function () {}).then(function () { toursBusy = false; });
   }
   refreshTours();

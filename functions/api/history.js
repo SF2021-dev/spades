@@ -18,7 +18,7 @@ const STALE_MIN = 45;          // saved data older than this -> top up live
 const LIVE_TTL = 300;          // re-read live tours at most every 5 min
 const MAX_LIVE_DAYS = 34;      // MyLeague calendars only keep ~35 days
 // canceled tours (spades-updater/hidden_tours.json), left out like playerx_build.py does
-const HIDDEN = new Set(["11953885", "11954479", "11958920", "11960538", "11960547", "11959586", "11960543", "11961182", "11961183", "11959592", "11964357", "11966123"]);
+const HIDDEN = new Set(["11953885", "11954479", "11958920", "11960538", "11959586", "11960543", "11961182", "11961183", "11959592", "11964357", "11966123"]);
 
 function etYmd(d = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);

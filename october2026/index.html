@@ -32,6 +32,20 @@
     #ds-upcoming .ds-up-day { padding:10px 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:800; letter-spacing:0.08em; color:#120c08; text-transform:uppercase; }
     #ds-upcoming .ds-up-day:first-child { padding-top:0; }
     #ds-upcoming .ds-up-empty { padding:14px 12px; font-family:Arial,Helvetica,sans-serif; font-size:20px; font-weight:800; color:#111; background:#ff2ad4; }
+    #ds-nextday { border-top:3px solid #fbe646; background:#0a0a0a; padding:0; margin-top:14px; }
+    #ds-nextday .ds-nd-title { padding:12px 10px 8px; font-size:15px; font-weight:800; letter-spacing:0.14em; color:#fbe646; }
+    #ds-nextday .ds-nd-list { display:flex; flex-direction:column; gap:8px; background:#ff2ad4; padding:14px 12px; }
+    #ds-nextday .ds-nd-day { padding:0 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:800; letter-spacing:0.08em; color:#120c08; text-transform:uppercase; }
+    #ds-nextday .ds-nd-empty { padding:4px 0 2px; font-family:Arial,Helvetica,sans-serif; font-size:18px; font-weight:700; color:#120c08; }
+    #ds-nextday .ds-tour-item { white-space:normal; }
+    #ds-nextday .ds-nd-main { flex:1 1 0; min-width:0; line-height:28px; }
+    #ds-nextday .ds-nd-main .ds-tour-text { display:inline; margin-right:10px; }
+    #ds-nextday .ds-nd-main > span { display:inline-flex !important; vertical-align:middle; margin-left:0 !important; }
+    @media (max-width:560px) { #ds-nextday .ds-tour-text { font-size:17px; } #ds-nextday .ds-join { font-size:16px; padding:5px 10px; } }
+    #ds-nextday .ds-tour-text { white-space:normal; overflow-wrap:break-word; min-width:0; }
+    #ds-nextday.tight .ds-tour-text { font-size:17px; }
+    #ds-nextday.tight2 .ds-tour-text { font-size:15px; }
+    #ds-nextday.tight2 .ds-join { font-size:15px; padding:5px 9px; }
   </style>
 <script>
 (function () {

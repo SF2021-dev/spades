@@ -41,6 +41,15 @@
     }
     return false;
   }
+  // The page can be showing a day older than any day /api/live returns (it only sends today, yesterday and the
+  // day before). If the grid lacks a winner that the incoming day has, it is not this day with extra winners,
+  // so it must not be kept by the "never take winners away" guard.
+  function missingFrom(grid, day) {
+    var shown = cellTexts(grid), want = dayTexts(day);
+    if (!want.length) return false;
+    for (var i = 0; i < want.length; i++) if (shown.indexOf(want[i]) < 0) return true;
+    return false;
+  }
   function put(grid, day, withTrail) {
     if (!grid || !day) return;
     var tmp = document.createElement("div"); tmp.innerHTML = day.heading_html;
@@ -48,7 +57,7 @@
     var had = cellsShown(grid) - (trail(grid, "") ? 1 : 0);
     // never take winners away -- unless the grid is still showing an EARLIER day's winners under the same
     // "TODAY'S WINNERS" heading (page built yesterday, new day has fewer winners so far): then roll over.
-    if (sameDay && day.cells.length < had && !showsOtherDay(grid, day)) return;
+    if (sameDay && day.cells.length < had && !showsOtherDay(grid, day) && !missingFrom(grid, day)) return;
     var html = day.heading_html + (day.cells.length ? day.cells.join("") : day.empty_html)
       + (withTrail && day.cells.length ? trail(grid, day.cells.length % 2 === 0 ? BG_EVEN : "#000") : "");
     var want = norm(html);

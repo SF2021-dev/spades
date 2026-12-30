@@ -232,7 +232,13 @@
 "11967010": "EnP",
 "11967045": "gooneyNp 123",
 "11967096": "Wild and Wonderful",
-"11967108": "PLAYIN ♠️Too"
+"11967108": "PLAYIN ♠️Too",
+"11967612": "Mr Magoo",
+"11967613": "Okie Dokie",
+"11967614": "Nighters",
+"11967615": "Spades Team",
+"11967617": "Connect to Play",
+"11967806": "DaThrillOfVictory"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -244,7 +250,9 @@
 "GreeneggsnSam": "https://diamondspaders.online/GreeneggsnSam-ava.png",
 "HapEturkeyDay": "https://diamondspaders.online/HapEturkeyDay-ava.png",
 "HouseOfBags": "https://diamondspaders.online/HouseOfBags-ava.png",
+"IGCBAQSWC": "https://diamondspaders.online/IGCBAQSWC-ava.png",
 "I_hate_my_life": "https://diamondspaders.online/I_hate_my_life-ava.png",
+"LillyMay": "https://diamondspaders.online/LillyMay-ava.png",
 "SILKY_BAHHUMBID": "https://diamondspaders.online/SILKY_BAHHUMBID-ava.png",
 "SSILKK": "https://diamondspaders.online/SILKROLLZ-ava.png",
 "SantaCat2": "https://diamondspaders.online/SantaCat2-ava.png",
@@ -258,7 +266,9 @@
 "dwarfshortage": "https://diamondspaders.online/DwarfShortage-ava.png",
 "greeneggsnsam": "https://diamondspaders.online/GreeneggsnSam-ava.png",
 "houseofbags": "https://diamondspaders.online/HouseOfBags-ava.png",
+"igcbaqswc": "https://diamondspaders.online/IGCBAQSWC-ava.png",
 "itz_my_ps_fault": "https://diamondspaders.online/itz_my_ps_fault-ava.png",
+"lillymay": "https://diamondspaders.online/LillyMay-ava.png",
 "mikeysback": "https://diamondspaders.online/mikeysback-ava.png",
 "santacat2": "https://diamondspaders.online/SantaCat2-ava.png",
 "setnfire2therain": "https://diamondspaders.online/SetNFire2theRain-ava.png",
@@ -341,6 +351,7 @@
 "laura2026": "https://diamondspaders.online/Laura2026-ava.png",
 "lewisrulz55": "https://diamondspaders.online/Lewisrulz55-ava.png",
 "lil_shopper": "https://diamondspaders.online/Lil_shopper-ava.png",
+"lillymay": "https://diamondspaders.online/LillyMay-ava.png",
 "loffe_dawg": "https://diamondspaders.online/Loffe_Dawg-ava.png",
 "loneranger11452": "https://diamondspaders.online/loneranger11452-ava.png",
 "looks__": "https://diamondspaders.online/Looks__-ava.png",
@@ -470,7 +481,8 @@
 "11961183",
 "11959592",
 "11964357",
-"11966123"
+"11966123",
+"11967522"
 ],
 "labels": {
 "by_id": {
@@ -640,102 +652,51 @@
 "11917244": "SINGLES",
 "11918980": "CUT",
 "11918982": "CUT",
+"11920870": "LOSER WINS",
 "11923249": "CUT",
+"11923257": "LOSER WINS",
 "11935070": "CUT",
 "11935076": "CUT",
+"11935084": "CUT",
+"11938334": "CUT",
 "11943969": "PAB SUI PASS 2",
+"11944766": "CUT",
 "11944767": "REG PARTNERS",
+"11944768": "CUT",
 "11945790": "SUI PASS 2",
 "11947364": "SINGLES",
+"11948198": "CUT",
 "11954479": "CUT",
 "11955078": "PAB SUI PASS 2",
 "11955930": "CUT",
-"11955935": "SINGLES",
 "11958094": "CUT",
 "11958920": "CUT",
-"11959466": "CUT",
-"11959586": "CUT",
-"11959590": "CUT",
-"11959592": "CUT",
-"11959605": "SUI PASS 2",
-"11959606": "CUT",
-"11959607": "CUT",
-"11959831": "SINGLES",
 "11959848": "LOSER WINS",
-"11959849": "CUT",
 "11959873": "CUT",
-"11959924": "CUT",
 "11960484": "SINGLES",
-"11960503": "CUT",
 "11960537": "CUT",
-"11960541": "SINGLES",
-"11960542": "CUT",
 "11960547": "CUT",
-"11960677": "CUT",
-"11960915": "LOSER WINS",
-"11961020": "CUT",
 "11961029": "SINGLES",
-"11961032": "CUT",
-"11961139": "CUT",
-"11961140": "CUT",
-"11961182": "PAB SUI PASS 2",
 "11961183": "CUT",
-"11961202": "REG PARTNERS",
-"11961223": "SUI PASS 2",
-"11961228": "CUT",
-"11961249": "REG PARTNERS",
-"11961279": "CUT",
-"11961285": "SUI PASS 2",
-"11961286": "CUT",
 "11961373": "CUT",
-"11961379": "REG PARTNERS",
 "11961384": "CUT",
-"11961389": "SUI PASS 2",
-"11961391": "REG PARTNERS",
-"11961460": "CUT",
-"11961461": "SUI PASS 2",
 "11961469": "SUI PASS 2",
 "11961470": "CUT",
 "11961471": "CUT",
-"11961474": "REG PARTNERS",
-"11961477": "SINGLES",
-"11961499": "CUT",
-"11961500": "CUT",
-"11961501": "CUT",
-"11961502": "CUT",
-"11961550": "CUT",
-"11961551": "CUT",
-"11961552": "CUT",
-"11961553": "SUI PASS 2",
 "11961554": "PAB SUI PASS 2",
 "11961555": "CUT",
 "11961556": "CUT",
 "11961557": "SUI PASS 2",
-"11961572": "CUT",
-"11961573": "SINGLES",
-"11961595": "CUT",
-"11961596": "REG PARTNERS",
-"11961604": "CUT",
-"11961607": "REG PARTNERS",
-"11961608": "CUT",
-"11961609": "SUI PASS 2",
-"11961611": "CUT",
-"11961612": "REG PARTNERS",
 "11961613": "REG PARTNERS",
 "11961614": "CUT",
 "11961615": "SUI PASS 2",
 "11961616": "CUT",
-"11961627": "REG PARTNERS",
-"11961628": "CUT",
-"11961630": "REG PARTNERS",
 "11961631": "SUI PASS 2",
 "11961636": "SINGLES",
 "11961637": "REG PARTNERS",
 "11961638": "LOSER WINS",
 "11961640": "CUT",
 "11961641": "CUT",
-"11961648": "SUI PASS 2",
-"11961671": "SUI PASS 2",
 "11961777": "REG PARTNERS",
 "11961794": "CUT",
 "11961807": "SINGLES",
@@ -1060,7 +1021,6 @@
 "11965736": "CUT",
 "11965737": "SUI PASS 2",
 "11965741": "CUT",
-"11965742": "PAB SUI PASS 2",
 "11965805": "CUT",
 "11965806": "CUT",
 "11965807": "CUT",
@@ -1074,7 +1034,7 @@
 "11965822": "SUI PASS 2",
 "11965823": "CUT",
 "11965824": "CUT",
-"11965826": "CUT",
+"11965825": "CUT",
 "11965831": "PAB SUI PASS 2",
 "11965833": "PAB SUI PASS 2",
 "11965896": "CUT",
@@ -1123,8 +1083,11 @@
 "11966124": "REG PARTNERS",
 "11966140": "CUT",
 "11966245": "CUT",
+"11966256": "CUT",
 "11966261": "PAB SUI PASS 2",
 "11966262": "CUT",
+"11966264": "CUT",
+"11966265": "SINGLES",
 "11966291": "CUT",
 "11966406": "CUT",
 "11966410": "SINGLES",
@@ -1154,6 +1117,7 @@
 "11966853": "CUT",
 "11966856": "REG PARTNERS",
 "11966864": "SUI PASS 2",
+"11966882": "CUT",
 "11966957": "SINGLES",
 "11966958": "CUT",
 "11966959": "CUT",
@@ -1178,17 +1142,65 @@
 "11967272": "CUT",
 "11967293": "CUT",
 "11967307": "CUT",
-"11967308": "SUI PASS 2",
 "11967309": "CUT",
 "11967310": "CUT",
 "11967311": "CUT",
-"11967312": "SUI PASS 2",
 "11967313": "CUT",
 "11967315": "CUT",
 "11967316": "CUT",
 "11967317": "CUT",
 "11967322": "SUI PASS 2",
 "11967323": "REG PARTNERS",
+"11967331": "SUI PASS 2",
+"11967363": "SUI PASS 2",
+"11967364": "CUT",
+"11967366": "CUT",
+"11967411": "SUI PASS 2",
+"11967414": "CUT",
+"11967417": "CUT",
+"11967418": "CUT",
+"11967419": "SUI PASS 2",
+"11967426": "CUT",
+"11967445": "SUI PASS 2",
+"11967446": "SINGLES",
+"11967448": "REG PARTNERS",
+"11967451": "SUI PASS 2",
+"11967452": "SINGLES",
+"11967453": "REG PARTNERS",
+"11967454": "LOSER WINS",
+"11967455": "CUT",
+"11967528": "CUT",
+"11967530": "REG PARTNERS",
+"11967546": "REG PARTNERS",
+"11967569": "CUT",
+"11967571": "CUT",
+"11967612": "REG PARTNERS",
+"11967613": "SUI PASS 2",
+"11967614": "REG PARTNERS",
+"11967615": "REG PARTNERS",
+"11967616": "CUT",
+"11967617": "SUI PASS 2",
+"11967618": "CUT",
+"11967756": "CUT",
+"11967783": "CUT",
+"11967784": "PAB SUI PASS 2",
+"11967789": "SINGLES",
+"11967799": "CUT",
+"11967805": "SUI PASS 2",
+"11967806": "REG PARTNERS",
+"11967807": "CUT",
+"11967912": "PAB SUI PASS 2",
+"11967913": "CUT",
+"11967914": "CUT",
+"11967922": "CUT",
+"11967923": "CUT",
+"11967924": "CUT",
+"11967925": "REG PARTNERS",
+"11967926": "SUI PASS 2",
+"11967927": "REG PARTNERS",
+"11967928": "REG PARTNERS",
+"11967929": "SUI PASS 2",
+"11968012": "REG PARTNERS",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -1271,8 +1283,17 @@
 "11918980": [
 "SiLkY_SpArKlE"
 ],
+"11918982": [
+"GreeneggsnSam"
+],
 "11921896": [
 "BluAngel1950"
+],
+"11923249": [
+"AceyLynn"
+],
+"11923257": [
+"SSILKK"
 ],
 "11923667": [
 "Ellisandrew80",
@@ -3987,6 +4008,9 @@
 "11966245": [
 "AA94"
 ],
+"11966256": [
+"GreeneggsnSam"
+],
 "11966261": [
 "DiamondsLGirl"
 ],
@@ -4100,14 +4124,91 @@
 "K3ssy",
 "slovell_too"
 ],
+"11967180": [
+"MaKinpa"
+],
+"11967189": [
+"Gryzzlybear"
+],
 "11967190": [
 "Ellisandrew80"
 ],
 "11967191": [
 "SiLkY_SpArKlE"
 ],
+"11967212": [
+"Untouchable_One"
+],
 "11967272": [
 "SantaCat2"
+],
+"11967315": [
+"Ochwiay"
+],
+"11967316": [
+"MaKinpa"
+],
+"11967317": [
+"SiLkY_SpArKlE"
+],
+"11967363": [
+"EgammeR",
+"MsZigs"
+],
+"11967569": [
+"trifolium"
+],
+"11967612": [
+"GreeneggsnSam",
+"Ellisandrew80"
+],
+"11967613": [
+"Laura2026",
+"Player88141"
+],
+"11967614": [
+"Ellisandrew80",
+"GreeneggsnSam"
+],
+"11967615": [
+"Player88141",
+"Laura2026"
+],
+"11967616": [
+"Gryzzlybear"
+],
+"11967617": [
+"Jbmusket42",
+"K3ssy"
+],
+"11967618": [
+"SoloRyder"
+],
+"11967783": [
+"SiLkY_SpArKlE"
+],
+"11967784": [
+"TiZ_Cold_Outside"
+],
+"11967805": [
+"MsZigs",
+"EgammeR"
+],
+"11967806": [
+"Hardwuudmania",
+"MsZigs"
+],
+"11967807": [
+"overthehill123"
+],
+"11967912": [
+"Laura2026"
+],
+"11967913": [
+"SiLkY_SpArKlE"
+],
+"11967924": [
+"DaHwRoOkIe"
 ]
 },
 "subtitles": {

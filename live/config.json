@@ -231,6 +231,7 @@
 "11966960": "FROSTY THE SNOWMAN",
 "11967010": "EnP",
 "11967045": "gooneyNp 123",
+"11967091": "Iffy Nils",
 "11967096": "Wild and Wonderful",
 "11967108": "PLAYIN ♠️Too",
 "11967451": "Spades Team",
@@ -241,7 +242,9 @@
 "11967615": "Spades Team",
 "11967617": "Connect to Play",
 "11967806": "DaThrillOfVictory",
-"11968097": "4x4"
+"11968076": "Spades Team",
+"11968097": "4x4",
+"11968107": "Spades Team"
 },
 "avatar_overrides": {
 "3Bid3Bags": "https://diamondspaders.online/3Bid3Bags-ava.png",
@@ -264,6 +267,7 @@
 "SetNFire2theSnow": "https://diamondspaders.online/SetNFire2theSnow-ava.png",
 "ShirkZelda": "https://diamondspaders.online/ShirkZelda-ava.png",
 "SiLkY_SpArKlE": "https://diamondspaders.online/aceinblack-ava.png",
+"TrucKiNSpaDez": "https://diamondspaders.online/TrucKiNSpaDez-ava.png",
 "WinLoseWhoCares": "https://diamondspaders.online/WinLoseWhoCares-ava.png",
 "bADguY_duh": "https://diamondspaders.online/bADguY_duh-ava.png",
 "badguy": "https://diamondspaders.online/badguy-ava.png",
@@ -278,7 +282,8 @@
 "santacat2": "https://diamondspaders.online/SantaCat2-ava.png",
 "setnfire2therain": "https://diamondspaders.online/SetNFire2theRain-ava.png",
 "setnfire2thesnow": "https://diamondspaders.online/SetNFire2theSnow-ava.png",
-"shirkzelda": "https://diamondspaders.online/ShirkZelda-ava.png"
+"shirkzelda": "https://diamondspaders.online/ShirkZelda-ava.png",
+"truckinspadez": "https://diamondspaders.online/TrucKiNSpaDez-ava.png"
 },
 "avatars": {
 "0utland3r": "https://diamondspaders.online/0UTLAND3R-ava.png",
@@ -419,6 +424,7 @@
 "tokeey1974": "https://diamondspaders.online/Tokeey1974-ava.png",
 "treco521": "https://diamondspaders.online/Treco521-ava.png",
 "trifolium": "https://diamondspaders.online/trifolium-ava.png",
+"truckinspadez": "https://diamondspaders.online/TrucKiNSpaDez-ava.png",
 "tykesbratt": "https://diamondspaders.online/Tykesbratt-ava.png",
 "untouchable_one": "https://diamondspaders.online/Untouchable_One-ava.png",
 "va_country_guy": "https://diamondspaders.online/va_country_guy-ava.png",
@@ -473,10 +479,18 @@
 }
 ],
 "fonts": {
+"10:15 AM|gryzzlybear": 20,
 "10:15 AM|makinpa": 22,
+"10:15 PM|overthehill123": 18,
 "11:15 AM|ochwiay": 22,
+"11:15 AM|untouchable_one": 18,
+"12:15 PM|laura2026": 22,
 "1:15 PM|bluangel1950": 20,
-"2:15 PM|tatsujin": 22
+"1:15 PM|silky_sparkle": 18,
+"2:15 PM|tatsujin": 22,
+"3:15 PM|dahwrookie": 20,
+"6:15 PM|gryzzlybear": 20,
+"8:15 PM|soloryder": 22
 },
 "hidden": [
 "11953885",
@@ -489,8 +503,7 @@
 "11961183",
 "11959592",
 "11964357",
-"11966123",
-"11967522"
+"11966123"
 ],
 "labels": {
 "by_id": {
@@ -676,7 +689,6 @@
 "11948198": "CUT",
 "11954479": "CUT",
 "11955078": "PAB SUI PASS 2",
-"11955930": "CUT",
 "11958094": "CUT",
 "11958920": "CUT",
 "11959848": "LOSER WINS",
@@ -687,32 +699,21 @@
 "11961469": "SUI PASS 2",
 "11961470": "CUT",
 "11961471": "CUT",
-"11961631": "SUI PASS 2",
-"11961636": "SINGLES",
-"11961637": "REG PARTNERS",
-"11961638": "LOSER WINS",
 "11961640": "CUT",
 "11961641": "CUT",
 "11961777": "REG PARTNERS",
 "11961807": "SINGLES",
-"11961816": "CUT",
 "11961819": "CUT",
 "11961954": "CUT",
 "11961960": "CUT",
 "11961961": "CUT",
 "11961962": "CUT",
-"11961970": "SINGLES",
 "11961985": "CUT",
 "11961991": "CUT",
-"11962000": "CUT",
-"11962001": "REG PARTNERS",
-"11962033": "CUT",
 "11962034": "SINGLES",
 "11962035": "PAB SUI PASS 2",
 "11962036": "REG PARTNERS",
 "11962037": "SUI PASS 2",
-"11962038": "CUT",
-"11962039": "SUI PASS 2",
 "11962040": "SINGLES",
 "11962101": "SINGLES",
 "11962102": "CUT",
@@ -727,11 +728,8 @@
 "11962144": "SUI PASS 2",
 "11962145": "SUI PASS 2",
 "11962156": "REG PARTNERS",
-"11962157": "CUT",
-"11962161": "PAB SUI PASS 2",
 "11962166": "SINGLES",
 "11962184": "CUT",
-"11962202": "CUT",
 "11962329": "REG PARTNERS",
 "11962348": "REG PARTNERS",
 "11962349": "REG PARTNERS",
@@ -1127,6 +1125,7 @@
 "11967012": "REG PARTNERS",
 "11967045": "SUI PASS 2",
 "11967046": "CUT",
+"11967091": "REG PARTNERS",
 "11967092": "CUT",
 "11967096": "REG PARTNERS",
 "11967097": "REG PARTNERS",
@@ -1149,9 +1148,11 @@
 "11967317": "CUT",
 "11967322": "SUI PASS 2",
 "11967323": "REG PARTNERS",
+"11967330": "SUI PASS 2",
 "11967331": "SUI PASS 2",
 "11967363": "SUI PASS 2",
 "11967364": "CUT",
+"11967366": "CUT",
 "11967411": "SUI PASS 2",
 "11967414": "CUT",
 "11967417": "CUT",
@@ -1165,6 +1166,7 @@
 "11967452": "SINGLES",
 "11967453": "REG PARTNERS",
 "11967455": "CUT",
+"11967522": "CUT",
 "11967528": "CUT",
 "11967530": "REG PARTNERS",
 "11967546": "REG PARTNERS",
@@ -1200,7 +1202,6 @@
 "11968040": "SINGLES",
 "11968063": "PAB SUI PASS 2",
 "11968064": "CUT",
-"11968074": "SUI PASS 2",
 "11968076": "REG PARTNERS",
 "11968077": "CUT",
 "11968091": "CUT",
@@ -1213,6 +1214,14 @@
 "11968107": "SUI PASS 2",
 "11968108": "SUI PASS 2",
 "11968109": "REG PARTNERS",
+"11968229": "CUT",
+"11968244": "CUT",
+"11968247": "PAB SUI PASS 2",
+"11968248": "CUT",
+"11968252": "CUT",
+"11968254": "CUT",
+"11968260": "PAB SUI PASS 2",
+"11968307": "CUT",
 "manual-20261021-1015": "CUT",
 "manual-20261021-1115": "CUT",
 "manual-20261021-1315": "CUT",
@@ -3746,6 +3755,9 @@
 "11964990": [
 "AA94"
 ],
+"11965054": [
+"EgammeR"
+],
 "11965124": [
 "AA94"
 ],
@@ -4041,6 +4053,9 @@
 "11966406": [
 "COASTALKAT"
 ],
+"11966410": [
+"DaHwRoOkIe"
+],
 "11966411": [
 "GreeneggsnSam",
 "HouseOfBags"
@@ -4098,6 +4113,9 @@
 "TiZ_da_Season",
 "EgammeR"
 ],
+"11966882": [
+"MaKinpa"
+],
 "11966957": [
 "Santa_MaK"
 ],
@@ -4130,6 +4148,10 @@
 ],
 "11967046": [
 "flipflopgirlsc"
+],
+"11967091": [
+"mikeysback",
+"purplerain"
 ],
 "11967092": [
 "trifolium"
@@ -4197,6 +4219,9 @@
 "11967455": [
 "EasyOne23"
 ],
+"11967522": [
+"lewisrulz"
+],
 "11967569": [
 "trifolium"
 ],
@@ -4235,6 +4260,9 @@
 "11967784": [
 "TiZ_Cold_Outside"
 ],
+"11967799": [
+"DaHwRoOkIe"
+],
 "11967805": [
 "MsZigs",
 "EgammeR"
@@ -4252,6 +4280,9 @@
 "11967913": [
 "SiLkY_SpArKlE"
 ],
+"11967914": [
+"Huskernut50265"
+],
 "11967924": [
 "DaHwRoOkIe"
 ],
@@ -4264,9 +4295,29 @@
 "11968064": [
 "bADguY_duh"
 ],
+"11968076": [
+"TrucKiNSpaDez",
+"K3ssy"
+],
+"11968077": [
+"Huskernut50265"
+],
 "11968097": [
 "GreeneggsnSam",
 "illbid13"
+],
+"11968107": [
+"TrucKiNSpaDez",
+"Laura2026"
+],
+"11968247": [
+"slovell_too"
+],
+"11968260": [
+"photobratboy09"
+],
+"11968307": [
+"bADguY_duh"
 ]
 },
 "subtitles": {
